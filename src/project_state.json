@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "E-waste management web/app project",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-homepage-that-educates-users-about-electronic-waste-e-waste-including-what-qualifies-as-e-waste-old-computers-phones-batteries-cables-etc-and-why-proper-disposal-matters-for-environmental-sustainability",
+      "title": "Create a homepage that educates users about electronic waste (e-waste), including what qualifies as e-waste (old computers, phones, batteries, cables, etc.) and why proper disposal matters for environmental sustainability",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-feature-where-users-can-register-and-log-in-using-internet-identity-to-track-their-e-waste-disposal-activities",
+      "title": "Implement a feature where users can register and log in using Internet Identity to track their e-waste disposal activities",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-form-interface-where-authenticated-users-can-submit-e-waste-items-they-want-to-dispose-of-including-fields-for-item-type-brand-condition-and-preferred-disposal-method",
+      "title": "Build a form interface where authenticated users can submit e-waste items they want to dispose of, including fields for item type, brand, condition, and preferred disposal method",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-dashboard-where-users-can-view-their-submitted-e-waste-items-in-a-list-or-card-format-showing-item-details-and-disposal-status",
+      "title": "Create a dashboard where users can view their submitted e-waste items in a list or card format, showing item details and disposal status",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-disposal-centers-directory-that-lists-local-e-waste-collection-points-with-information-like-name-address-accepted-items-and-contact-details",
+      "title": "Implement a disposal centers directory that lists local e-waste collection points with information like name, address, accepted items, and contact details",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-impact-tracking-that-shows-users-statistics-about-their-e-waste-disposal-contributions-such-as-total-items-disposed-estimated-environmental-impact-prevented-and-disposal-activity-over-time",
+      "title": "Add impact tracking that shows users statistics about their e-waste disposal contributions, such as total items disposed, estimated environmental impact prevented, and disposal activity over time",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-the-application-with-a-cohesive-modern-visual-theme-that-emphasizes-environmental-responsibility-and-sustainability-using-an-earthy-eco-friendly-color-palette-greens-browns-natural-tones-with-clean-typography-and-spacious-layouts-that-feel-trustworthy-and-educational",
+      "title": "Design the application with a cohesive, modern visual theme that emphasizes environmental responsibility and sustainability, using an earthy, eco-friendly color palette (greens, browns, natural tones) with clean typography and spacious layouts that feel trustworthy and educational",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-details-section-to-the-footer-or-a-dedicated-contact-page-displaying-the-owner-s-name-abhishek-sharma-and-phone-number-7014807178",
+      "title": "Add a contact details section to the footer or a dedicated contact page displaying the owner's name 'Abhishek Sharma' and phone number '7014807178'",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create e-waste management web or app",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a backend data model to store e-waste items with properties including item type, brand, condition, disposal date, and disposal method",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add admin functionality with role-based permissions and admin dashboard",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add contact details section displaying Abhishek Sharma, phone: 7014807178",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "E-waste Management",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

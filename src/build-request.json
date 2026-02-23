@@ -1,0 +1,39 @@
+{
+  "kind": "build_request",
+  "title": "Add contact details section with owner information",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Add a contact details section to the footer or a dedicated contact page displaying the owner's name 'Abhishek Sharma' and phone number '7014807178'",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-latest"
+        ],
+        "quotes": [
+          "ADD contact DETAILS OF MINE LIKE MMY NAMME ABHISHEK SHARMA AND MY NO. 7014807178"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact section displays 'Abhishek Sharma' as the contact name",
+        "Contact section displays phone number '7014807178' with appropriate formatting",
+        "Contact information is visible and accessible to all users",
+        "Contact section follows the existing earthy design theme with appropriate spacing and typography"
+      ]
+    }
+  ],
+  "constraints": [
+    "Must maintain the existing footer structure and caffeine.ai attribution link",
+    "Must follow the existing earth-tone color palette and design system"
+  ],
+  "nonGoals": [
+    "Implementing a contact form or email functionality",
+    "Adding multiple contact methods beyond the provided phone number",
+    "Creating an interactive phone dialer"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

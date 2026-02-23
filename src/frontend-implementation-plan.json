@@ -1,0 +1,24 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add contact details section with owner information",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "summary": "Add contact details section displaying owner name 'Abhishek Sharma' and phone number '7014807178' to the footer",
+      "acceptanceCriteria": [
+        "Contact section displays 'Abhishek Sharma' as the contact name",
+        "Contact section displays phone number '7014807178' with appropriate formatting",
+        "Contact information is visible and accessible to all users",
+        "Contact section follows the existing earthy design theme with appropriate spacing and typography"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Footer.tsx",
+          "operation": "modify",
+          "description": "Add a contact information section to the footer grid displaying the owner's name 'Abhishek Sharma' and phone number '7014807178'. Integrate the contact section into the existing three-column grid layout without removing the caffeine.ai attribution link. Use the existing earth-tone color palette and typography. Include a Phone icon from lucide-react for visual consistency with other footer sections. Ensure the contact details are clearly formatted and accessible."
+        }
+      ]
+    }
+  ]
+}

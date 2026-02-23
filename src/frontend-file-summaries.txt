@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, defining all routes (home, submit, dashboard, centers, impact) with a shared layout including Header and Footer components, wrapped in ThemeProvider for dark mode support.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including fetching user e-waste items, adding new items, getting disposal centers, and retrieving user impact statistics with proper cache invalidation.",
+  "frontend/src/components/Header.tsx": "Responsive navigation header with logo, navigation links (visible based on authentication state), login/logout functionality using Internet Identity, and mobile menu support.",
+  "frontend/src/components/Footer.tsx": "Application footer with four-column grid layout including about section, quick links, social media icons, contact details (Abhishek Sharma, +91 7014807178), and required caffeine.ai attribution with UTM tracking.",
+  "frontend/src/pages/HomePage.tsx": "Educational landing page with hero section using generated background image, e-waste definition with device type cards, environmental benefits section with generated icons, and call-to-action sections.",
+  "frontend/src/pages/SubmitItemPage.tsx": "Protected form page for authenticated users to submit e-waste items with fields for item type, brand, condition, and disposal method, including validation and success notifications.",
+  "frontend/src/pages/DashboardPage.tsx": "Protected dashboard displaying user's submitted e-waste items in a card grid layout with real-time updates, empty state handling, and navigation to submit new items.",
+  "frontend/src/pages/DisposalCentersPage.tsx": "Public page displaying all disposal centers with search/filter functionality by name, location, or accepted items, showing results in card format.",
+  "frontend/src/pages/ImpactPage.tsx": "Protected page showing user's environmental impact statistics including total items disposed, estimated CO₂ prevented, and educational content about environmental benefits.",
+  "frontend/src/components/EwasteItemCard.tsx": "Reusable card component displaying individual e-waste item details including type, brand, condition (with color-coded badges), disposal method, and formatted date.",
+  "frontend/src/components/DisposalCenterCard.tsx": "Reusable card component for disposal centers showing name, address, contact details, and accepted items as badges.",
+  "frontend/src/components/ImpactStatsCard.tsx": "Reusable statistics card component with icon, title, large value display, and description for showing environmental impact metrics.",
+  "frontend/src/index.css": "Global styles with custom OKLCH earth tone color palette (forest greens, earth browns, sage, olive) for both light and dark modes, avoiding generic blue/purple AI aesthetics.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with earth tone colors, Inter font family, custom border radius, earth-themed shadows, and typography settings for eco-friendly design system."
+}
