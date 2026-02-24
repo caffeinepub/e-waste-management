@@ -1,88 +1,105 @@
+import Map "mo:core/Map";
+import Nat "mo:core/Nat";
 import Time "mo:core/Time";
-import Text "mo:core/Text";
 import Principal "mo:core/Principal";
-import Runtime "mo:core/Runtime";
-import Iter "mo:core/Iter";
+import Migration "migration";
 import Array "mo:core/Array";
 import Order "mo:core/Order";
-import Map "mo:core/Map";
-import List "mo:core/List";
+import Int "mo:core/Int";
 
+(with migration = Migration.run)
 actor {
-  type EwasteItem = {
-    itemType : Text;
-    brand : Text;
-    condition : Text;
-    disposalDate : Time.Time;
-    method : Text;
+  type Checkpoint = {
+    position : (Float, Float, Float);
+    courseId : Nat;
+  };
+
+  type CourseProgress = {
+    lastCheckpoint : ?Checkpoint;
+    startTime : Time.Time;
+    isCompleted : Bool;
+  };
+
+  type LeaderboardEntry = {
     user : Principal;
+    time : Time.Time;
   };
 
-  type DisposalCenter = {
-    name : Text;
-    address : Text;
-    acceptedItems : [Text];
-    contactDetails : Text;
-  };
-
-  type UserImpactStats = {
-    totalItemsDisposed : Nat;
-    estimatedEnvironmentalImpact : Nat;
-    disposalActivityOverTime : [(Text, Time.Time)];
-  };
-
-  module EwasteItem {
-    public func compare(e1 : EwasteItem, e2 : EwasteItem) : Order.Order {
-      Text.compare(e1.itemType, e2.itemType);
+  module LeaderboardEntry {
+    public func compare(a : LeaderboardEntry, b : LeaderboardEntry) : Order.Order {
+      Int.compare(a.time, b.time);
     };
   };
 
-  module DisposalCenter {
-    public func compare(dc1 : DisposalCenter, dc2 : DisposalCenter) : Order.Order {
-      Text.compare(dc1.name, dc2.name);
+  let progressMap = Map.empty<Principal, CourseProgress>();
+  let leaderboardMap = Map.empty<Nat, [LeaderboardEntry]>();
+
+  public shared ({ caller }) func reachCheckpoint(position : (Float, Float, Float), courseId : Nat) : async () {
+    let checkpoint : Checkpoint = {
+      position;
+      courseId;
     };
+
+    let currentProgress = switch (progressMap.get(caller)) {
+      case (null) {
+        {
+          lastCheckpoint = ?checkpoint;
+          startTime = Time.now();
+          isCompleted = false;
+        };
+      };
+      case (?progress) {
+        { progress with lastCheckpoint = ?checkpoint };
+      };
+    };
+
+    progressMap.add(caller, currentProgress);
   };
 
-  let ewasteItems = List.empty<EwasteItem>();
-  let disposalCenters = List.empty<DisposalCenter>();
+  public shared ({ caller }) func completeCourse(courseId : Nat) : async () {
+    let finishTime = Time.now();
+    let courseProgress = switch (progressMap.get(caller)) {
+      case (null) {
+        {
+          lastCheckpoint = null;
+          startTime = finishTime;
+          isCompleted = true;
+        };
+      };
+      case (?progress) {
+        { progress with isCompleted = true };
+      };
+    };
 
-  public shared ({ caller }) func addEwasteItem(itemType : Text, brand : Text, condition : Text, method : Text) : async () {
-    let newItem : EwasteItem = {
-      itemType;
-      brand;
-      condition;
-      disposalDate = Time.now();
-      method;
+    progressMap.add(caller, courseProgress);
+
+    let newEntry : LeaderboardEntry = {
       user = caller;
+      time = finishTime - courseProgress.startTime;
     };
-    ewasteItems.add(newItem);
-  };
 
-  public shared ({ caller }) func addDisposalCenter(name : Text, address : Text, acceptedItems : [Text], contactDetails : Text) : async () {
-    let newCenter : DisposalCenter = {
-      name;
-      address;
-      acceptedItems;
-      contactDetails;
+    let existingEntries = switch (leaderboardMap.get(courseId)) {
+      case (null) { [newEntry] };
+      case (?entries) {
+        entries.concat([newEntry]);
+      };
     };
-    disposalCenters.add(newCenter);
+
+    leaderboardMap.add(courseId, existingEntries);
   };
 
-  public query ({ caller }) func getUserEwasteItems() : async [EwasteItem] {
-    ewasteItems.filter(func(item) { item.user == caller }).toArray().sort();
+  public query ({ caller }) func getLeaderboard(courseId : Nat) : async [LeaderboardEntry] {
+    let entries = switch (leaderboardMap.get(courseId)) {
+      case (null) { [] };
+      case (?entries) { entries };
+    };
+    entries.sort();
   };
 
-  public query ({ caller }) func getAllDisposalCenters() : async [DisposalCenter] {
-    disposalCenters.toArray().sort();
-  };
-
-  public query ({ caller }) func getUserImpactStats() : async UserImpactStats {
-    let userItems = ewasteItems.filter(func(item) { item.user == caller });
-
-    {
-      totalItemsDisposed = userItems.size();
-      estimatedEnvironmentalImpact = userItems.size() * 10;
-      disposalActivityOverTime = userItems.map(func(item) { (item.itemType, item.disposalDate) }).toArray();
+  public query ({ caller }) func getCheckpoint() : async ?Checkpoint {
+    switch (progressMap.get(caller)) {
+      case (null) { null };
+      case (?progress) { progress.lastCheckpoint };
     };
   };
 };

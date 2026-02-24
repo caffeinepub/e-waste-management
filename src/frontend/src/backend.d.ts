@@ -7,30 +7,18 @@ export interface None {
     __kind__: "None";
 }
 export type Option<T> = Some<T> | None;
-export type Time = bigint;
-export interface UserImpactStats {
-    totalItemsDisposed: bigint;
-    disposalActivityOverTime: Array<[string, Time]>;
-    estimatedEnvironmentalImpact: bigint;
-}
-export interface EwasteItem {
-    method: string;
+export interface LeaderboardEntry {
+    time: Time;
     user: Principal;
-    itemType: string;
-    brand: string;
-    disposalDate: Time;
-    condition: string;
 }
-export interface DisposalCenter {
-    name: string;
-    acceptedItems: Array<string>;
-    address: string;
-    contactDetails: string;
+export type Time = bigint;
+export interface Checkpoint {
+    position: [number, number, number];
+    courseId: bigint;
 }
 export interface backendInterface {
-    addDisposalCenter(name: string, address: string, acceptedItems: Array<string>, contactDetails: string): Promise<void>;
-    addEwasteItem(itemType: string, brand: string, condition: string, method: string): Promise<void>;
-    getAllDisposalCenters(): Promise<Array<DisposalCenter>>;
-    getUserEwasteItems(): Promise<Array<EwasteItem>>;
-    getUserImpactStats(): Promise<UserImpactStats>;
+    completeCourse(courseId: bigint): Promise<void>;
+    getCheckpoint(): Promise<Checkpoint | null>;
+    getLeaderboard(courseId: bigint): Promise<Array<LeaderboardEntry>>;
+    reachCheckpoint(position: [number, number, number], courseId: bigint): Promise<void>;
 }

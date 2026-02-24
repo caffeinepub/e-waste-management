@@ -1,14 +1,91 @@
 {
   "kind": "spec_vs_diff_report",
   "version": "1.0",
-  "generatedAt": "2026-02-22T15:23:04.647Z",
-  "summary": "The diff implements REQ-9 by adding a contact section to the Footer component with owner name 'Abhishek Sharma' and phone number '7014807178'. The implementation includes appropriate formatting (+91 country code), phone icon, hover states, and maintains the existing footer structure with the caffeine.ai attribution. All acceptance criteria appear to be met.",
-  "missing_requirements": [],
-  "hallucinated_features": [],
-  "confidence": 0.95,
+  "generatedAt": "2026-02-24T02:52:17.131Z",
+  "summary": "The diff implements a 3D parkour game using React Three Fiber with authentication, checkpoint system, leaderboard, and block-based environment. Most requirements are addressed, but some key features are missing or incomplete: wall jump mechanics are not evident, double-jump/sprint-jump capabilities are not implemented, and some visual/UI requirements lack sufficient evidence.",
+  "missing_requirements": [
+    {
+      "id": "REQ-13",
+      "requirement": "Add jumping mechanics with spacebar control and gravity physics for parkour movement, including double-jump or sprint-jump capabilities",
+      "reason": "Player.tsx implements single jump mechanics with spacebar and gravity, but there is no evidence of double-jump or sprint-jump capabilities. The jump logic only checks if velocity is near zero (grounded) before allowing a jump, with no double-jump counter or sprint modifier.",
+      "evidence": [
+        "frontend/src/components/game/Player.tsx"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "requirement": "Design parkour levels with platforming challenges including gaps to jump across, elevated platforms, wall jumps, and obstacle courses requiring precise movement",
+      "reason": "courseLayouts.ts includes platforms at varying heights and gaps, but there is no evidence of wall jump mechanics or collision handling that would enable wall jumps. The Player.tsx component does not implement wall jump detection or execution.",
+      "evidence": [
+        "frontend/src/data/courseLayouts.ts",
+        "frontend/src/components/game/Player.tsx"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "requirement": "Design a vibrant, game-focused visual theme with bright, colorful block textures and a modern gaming UI that uses bold colors, clear typography, and intuitive HUD elements for health, timer, and checkpoint indicators",
+      "reason": "HUD.tsx only displays the timer, missing checkpoint status indicators and health display. The acceptance criteria require displaying timer, checkpoint status, and relevant game info, but checkpoint status is not shown in the HUD component.",
+      "evidence": [
+        "frontend/src/components/game/HUD.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Migration module for e-waste data structures (EwasteItem, DisposalCenter)",
+      "reason": "The BuildRequest explicitly states to remove all e-waste management functionality (REQ-10), yet backend/migration.mo contains data structures and migration logic for old e-waste types. This was not requested and contradicts the requirement to remove e-waste functionality.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "description": "Old e-waste pages and components remain in the codebase",
+      "reason": "Modified files list shows HomePage.tsx, SubmitItemPage.tsx, DashboardPage.tsx, DisposalCentersPage.tsx, ImpactPage.tsx, EwasteItemCard.tsx, DisposalCenterCard.tsx, and ImpactStatsCard.tsx still exist. REQ-10 acceptance criteria requires all existing e-waste routes and components are removed, but these files were only modified, not removed.",
+      "evidence": [
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/SubmitItemPage.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/DisposalCentersPage.tsx",
+        "frontend/src/pages/ImpactPage.tsx",
+        "frontend/src/components/EwasteItemCard.tsx",
+        "frontend/src/components/DisposalCenterCard.tsx",
+        "frontend/src/components/ImpactStatsCard.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.82,
   "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
     "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/DisposalCenterCard.tsx",
+    "frontend/src/components/EwasteItemCard.tsx",
     "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/ImpactStatsCard.tsx",
+    "frontend/src/components/game/AuthPrompt.tsx",
+    "frontend/src/components/game/Block.tsx",
+    "frontend/src/components/game/Checkpoint.tsx",
+    "frontend/src/components/game/CourseCompleteModal.tsx",
+    "frontend/src/components/game/GameCanvas.tsx",
+    "frontend/src/components/game/HUD.tsx",
+    "frontend/src/components/game/Leaderboard.tsx",
+    "frontend/src/components/game/ParkourCourse.tsx",
+    "frontend/src/components/game/Player.tsx",
+    "frontend/src/data/courseLayouts.ts",
+    "frontend/src/hooks/useKeyboardControls.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/DisposalCentersPage.tsx",
+    "frontend/src/pages/GamePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ImpactPage.tsx",
+    "frontend/src/pages/LeaderboardPage.tsx",
+    "frontend/src/pages/SubmitItemPage.tsx",
+    "frontend/src/utils/blockTextures.ts",
+    "frontend/tailwind.config.js",
     "project_state.json"
   ]
 }

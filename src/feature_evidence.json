@@ -2,10 +2,20 @@
   "kind": "feature_evidence_report",
   "features": [
     {
-      "featureId": "feature-add-a-contact-details-section-to-the-footer-or-a-dedicated-contact-page-displaying-the-owner-s-name-abhishek-sharma-and-phone-number-7014807178",
-      "featureTitle": "Add a contact details section to the footer or a dedicated contact page displaying the owner's name 'Abhishek Sharma' and phone number '7014807178'",
+      "featureId": "feature-replace-the-entire-application-with-a-3d-parkour-game-built-using-react-three-fiber-and-three-js-removing-all-e-waste-management-functionality",
+      "featureTitle": "Replace the entire application with a 3D parkour game built using React Three Fiber and Three.js, removing all e-waste management functionality",
       "files": [
-        "frontend/src/components/Footer.tsx"
+        "frontend/src/App.tsx",
+        "frontend/src/components/DisposalCenterCard.tsx",
+        "frontend/src/components/EwasteItemCard.tsx",
+        "frontend/src/components/ImpactStatsCard.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/DisposalCentersPage.tsx",
+        "frontend/src/pages/GamePage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/ImpactPage.tsx",
+        "frontend/src/pages/SubmitItemPage.tsx"
       ],
       "components": [
         "core-infrastructure@1.0.2",
@@ -15,7 +25,205 @@
         "github-export-icp-cli@1.0.0"
       ],
       "testIds": [
-        "REQ-9"
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-3d-block-based-environment-using-voxel-cube-geometry-that-resembles-minecraft-s-blocky-aesthetic-with-textured-blocks-for-platforms-walls-and-obstacles",
+      "featureTitle": "Create a 3D block-based environment using voxel/cube geometry that resembles Minecraft's blocky aesthetic with textured blocks for platforms, walls, and obstacles",
+      "files": [
+        "frontend/src/components/game/Block.tsx",
+        "frontend/src/components/game/GameCanvas.tsx",
+        "frontend/src/components/game/ParkourCourse.tsx",
+        "frontend/src/utils/blockTextures.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-first-person-camera-controls-allowing-players-to-look-around-using-mouse-movement-and-navigate-using-wasd-keyboard-controls",
+      "featureTitle": "Implement first-person camera controls allowing players to look around using mouse movement and navigate using WASD keyboard controls",
+      "files": [
+        "frontend/src/components/game/Player.tsx",
+        "frontend/src/hooks/useKeyboardControls.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-jumping-mechanics-with-spacebar-control-and-gravity-physics-for-parkour-movement-including-double-jump-or-sprint-jump-capabilities",
+      "featureTitle": "Add jumping mechanics with spacebar control and gravity physics for parkour movement, including double-jump or sprint-jump capabilities",
+      "files": [
+        "frontend/src/components/game/Player.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-parkour-levels-with-platforming-challenges-including-gaps-to-jump-across-elevated-platforms-wall-jumps-and-obstacle-courses-requiring-precise-movement",
+      "featureTitle": "Design parkour levels with platforming challenges including gaps to jump across, elevated platforms, wall jumps, and obstacle courses requiring precise movement",
+      "files": [
+        "frontend/src/components/game/ParkourCourse.tsx",
+        "frontend/src/data/courseLayouts.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-collision-detection-so-the-player-can-stand-on-blocks-collide-with-walls-and-fall-off-edges-into-void-or-respawn-areas",
+      "featureTitle": "Implement collision detection so the player can stand on blocks, collide with walls, and fall off edges into void or respawn areas",
+      "files": [
+        "frontend/src/components/game/Player.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-checkpoint-system-that-saves-player-progress-at-specific-locations-in-the-parkour-course-allowing-players-to-respawn-at-the-last-checkpoint-reached-instead-of-the-start",
+      "featureTitle": "Add checkpoint system that saves player progress at specific locations in the parkour course, allowing players to respawn at the last checkpoint reached instead of the start",
+      "files": [
+        "frontend/src/components/game/Checkpoint.tsx",
+        "frontend/src/components/game/GameCanvas.tsx",
+        "frontend/src/components/game/ParkourCourse.tsx",
+        "frontend/src/components/game/Player.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-timer-system-that-tracks-how-long-it-takes-players-to-complete-parkour-courses-displaying-elapsed-time-during-gameplay",
+      "featureTitle": "Implement a timer system that tracks how long it takes players to complete parkour courses, displaying elapsed time during gameplay",
+      "files": [
+        "frontend/src/components/game/GameCanvas.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-leaderboard-system-that-stores-and-displays-the-fastest-completion-times-for-each-parkour-course-allowing-authenticated-players-to-compare-their-performance",
+      "featureTitle": "Create a leaderboard system that stores and displays the fastest completion times for each parkour course, allowing authenticated players to compare their performance",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/game/CourseCompleteModal.tsx",
+        "frontend/src/components/game/GameCanvas.tsx",
+        "frontend/src/components/game/Leaderboard.tsx",
+        "frontend/src/pages/LeaderboardPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-retain-internet-identity-authentication-to-allow-players-to-save-their-progress-checkpoint-locations-and-leaderboard-times-across-sessions",
+      "featureTitle": "Retain Internet Identity authentication to allow players to save their progress, checkpoint locations, and leaderboard times across sessions",
+      "files": [
+        "frontend/src/components/Header.tsx",
+        "frontend/src/components/game/AuthPrompt.tsx",
+        "frontend/src/components/game/GameCanvas.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-19"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-vibrant-game-focused-visual-theme-with-bright-colorful-block-textures-and-a-modern-gaming-ui-that-uses-bold-colors-clear-typography-and-intuitive-hud-elements-for-health-timer-and-checkpoint-indicators",
+      "featureTitle": "Design a vibrant, game-focused visual theme with bright, colorful block textures and a modern gaming UI that uses bold colors, clear typography, and intuitive HUD elements for health, timer, and checkpoint indicators",
+      "files": [
+        "frontend/src/components/Footer.tsx",
+        "frontend/src/components/game/GameCanvas.tsx",
+        "frontend/src/components/game/HUD.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-20"
       ],
       "confidence": "high"
     }

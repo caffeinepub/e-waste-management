@@ -1,22 +1,357 @@
 {
   "kind": "implementation_plan",
   "version": "1.0",
-  "title": "Add contact details section with owner information",
+  "title": "Frontend Implementation Plan for Parkour Blocks 3D Game",
   "requirements": [
     {
-      "id": "REQ-9",
-      "summary": "Add contact details section displaying owner name 'Abhishek Sharma' and phone number '7014807178' to the footer",
+      "id": "REQ-10",
+      "summary": "Replace e-waste application with 3D parkour game using React Three Fiber",
       "acceptanceCriteria": [
-        "Contact section displays 'Abhishek Sharma' as the contact name",
-        "Contact section displays phone number '7014807178' with appropriate formatting",
-        "Contact information is visible and accessible to all users",
-        "Contact section follows the existing earthy design theme with appropriate spacing and typography"
+        "All existing e-waste routes and components are removed",
+        "Frontend renders a 3D game environment using React Three Fiber"
       ],
       "file_operations": [
         {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Replace router configuration with game-focused routes: main game view, leaderboard view, and login flow. Remove all e-waste routes (submit, dashboard, centers, impact). Configure router to render GameCanvas as the primary route."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "delete",
+          "description": "Remove e-waste landing page as it is replaced by the game canvas."
+        },
+        {
+          "path": "frontend/src/pages/SubmitItemPage.tsx",
+          "operation": "delete",
+          "description": "Remove e-waste submission form page."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "delete",
+          "description": "Remove e-waste dashboard page."
+        },
+        {
+          "path": "frontend/src/pages/DisposalCentersPage.tsx",
+          "operation": "delete",
+          "description": "Remove disposal centers listing page."
+        },
+        {
+          "path": "frontend/src/pages/ImpactPage.tsx",
+          "operation": "delete",
+          "description": "Remove environmental impact statistics page."
+        },
+        {
+          "path": "frontend/src/components/EwasteItemCard.tsx",
+          "operation": "delete",
+          "description": "Remove e-waste item card component."
+        },
+        {
+          "path": "frontend/src/components/DisposalCenterCard.tsx",
+          "operation": "delete",
+          "description": "Remove disposal center card component."
+        },
+        {
+          "path": "frontend/src/components/ImpactStatsCard.tsx",
+          "operation": "delete",
+          "description": "Remove impact statistics card component."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Replace e-waste query hooks with game-related query hooks: useCheckpointQuery for fetching saved checkpoint, useLeaderboardQuery for fetching course leaderboards, useReachCheckpointMutation for saving checkpoint progress, and useCompletCourseMutation for submitting completion times. Use the backend interface methods: getCheckpoint, getLeaderboard, reachCheckpoint, and completeCourse."
+        },
+        {
+          "path": "frontend/src/pages/GamePage.tsx",
+          "operation": "create",
+          "description": "Create main game page component that renders the GameCanvas component and manages game state coordination. This page acts as the primary game route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Create 3D block-based environment with Minecraft-style textured cubes",
+      "acceptanceCriteria": [
+        "Environment uses cube meshes to represent blocks",
+        "Blocks have distinct textures (grass, stone, wood, etc.)",
+        "Multiple block types are visually distinguishable"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/GameCanvas.tsx",
+          "operation": "create",
+          "description": "Create React Three Fiber Canvas component that sets up the 3D scene with lighting, camera configuration, and renders the game world. Include ambient and directional lights for proper block visibility."
+        },
+        {
+          "path": "frontend/src/components/game/Block.tsx",
+          "operation": "create",
+          "description": "Create reusable Block component that renders a textured cube mesh using boxGeometry. Accept props for position, block type (grass, stone, wood), and texture path. Use TextureLoader to apply textures from frontend/public/assets/generated/grass-block.dim_256x256.png, frontend/public/assets/generated/stone-block.dim_256x256.png, and frontend/public/assets/generated/wood-block.dim_256x256.png."
+        },
+        {
+          "path": "frontend/src/components/game/ParkourCourse.tsx",
+          "operation": "create",
+          "description": "Create ParkourCourse component that defines and renders the level layout by instantiating multiple Block components at specific positions. Define a course configuration array specifying block positions, types, and roles (platform, obstacle, wall). Render the complete parkour environment including starting platform, jumping challenges, and finish area."
+        },
+        {
+          "path": "frontend/src/utils/blockTextures.ts",
+          "operation": "create",
+          "description": "Create utility module that exports texture path constants and a texture loading helper function. Define constants for texture paths: GRASS_BLOCK_TEXTURE pointing to frontend/public/assets/generated/grass-block.dim_256x256.png, STONE_BLOCK_TEXTURE pointing to frontend/public/assets/generated/stone-block.dim_256x256.png, WOOD_BLOCK_TEXTURE pointing to frontend/public/assets/generated/wood-block.dim_256x256.png, and CHECKPOINT_TEXTURE pointing to frontend/public/assets/generated/checkpoint-marker.dim_256x256.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement first-person camera controls with mouse look and WASD movement",
+      "acceptanceCriteria": [
+        "Mouse movement controls camera rotation",
+        "WASD keys move the player character forward/backward/left/right",
+        "Camera follows player position smoothly"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/Player.tsx",
+          "operation": "create",
+          "description": "Create Player component that manages player position, velocity, and first-person camera. Use useFrame hook to update player position each frame based on keyboard input state. Implement WASD movement logic that calculates movement vectors relative to camera direction. Position the camera at player eye level and implement pointer lock for mouse look."
+        },
+        {
+          "path": "frontend/src/hooks/useKeyboardControls.ts",
+          "operation": "create",
+          "description": "Create custom hook that tracks keyboard input state for WASD keys and spacebar. Use event listeners for keydown and keyup to maintain a state object indicating which movement keys are currently pressed. Return boolean flags for forward, backward, left, right, and jump actions."
+        },
+        {
+          "path": "frontend/src/hooks/usePointerLock.ts",
+          "operation": "create",
+          "description": "Create custom hook that manages pointer lock API for capturing mouse movement. Handle pointer lock request, exit, and error events. Track mouse movement deltas and expose them for camera rotation. Return pointer lock state and functions to request/exit pointer lock."
+        },
+        {
+          "path": "frontend/src/components/game/FirstPersonCamera.tsx",
+          "operation": "create",
+          "description": "Create FirstPersonCamera component that implements mouse-look camera rotation using pointer lock mouse deltas. Update camera rotation (yaw and pitch) based on mouse movement, clamping pitch to prevent over-rotation. Attach camera to player position with an offset for eye height."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Add jumping mechanics with spacebar control and gravity physics",
+      "acceptanceCriteria": [
+        "Spacebar triggers jump action",
+        "Player experiences realistic gravity and falls",
+        "Jump height and distance support parkour challenges",
+        "Player can chain jumps for parkour sequences"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/Player.tsx",
+          "operation": "modify",
+          "description": "Add jump and gravity physics to Player component. Implement vertical velocity that applies gravity each frame. When spacebar is pressed and player is grounded, apply upward velocity for jump. Track grounded state based on collision detection. Include sprint-jump logic that increases jump velocity when player is moving forward during jump."
+        },
+        {
+          "path": "frontend/src/utils/physics.ts",
+          "operation": "create",
+          "description": "Create physics utility module that exports constants and helper functions for game physics. Define GRAVITY constant, JUMP_VELOCITY constant, SPRINT_JUMP_MULTIPLIER, and helper functions for calculating velocity changes, terminal velocity, and movement physics."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Design parkour levels with platforming challenges and obstacle courses",
+      "acceptanceCriteria": [
+        "Multiple platforms at varying heights exist in the environment",
+        "Gaps between platforms require precise jumping",
+        "At least one complete parkour course is playable",
+        "Obstacles challenge player timing and accuracy"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/ParkourCourse.tsx",
+          "operation": "modify",
+          "description": "Expand ParkourCourse component to include a complete parkour level design with multiple platform sections at varying heights, gaps requiring precise jumps, wall-jump sections, and elevated obstacle patterns. Define course data structure with start platform, checkpoint platforms, challenge sections (gap jumps, elevated platforms, narrow passages), and finish platform. Use grass blocks for main platforms, stone blocks for obstacles, and wood blocks for structural elements."
+        },
+        {
+          "path": "frontend/src/data/courseLayouts.ts",
+          "operation": "create",
+          "description": "Create module exporting course layout configurations as data structures. Define at least one complete course with arrays of block definitions including position coordinates, block types, and semantic roles (start, platform, obstacle, checkpoint, finish). Structure courses to support progressive difficulty with early sections teaching mechanics and later sections requiring mastery."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement collision detection for standing on blocks and preventing wall clipping",
+      "acceptanceCriteria": [
+        "Player stands on solid blocks without falling through",
+        "Player cannot walk through walls or obstacles",
+        "Falling off the map triggers respawn at checkpoint or start",
+        "Collision boundaries are consistent and predictable"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/Player.tsx",
+          "operation": "modify",
+          "description": "Add collision detection logic to Player component. Implement axis-aligned bounding box (AABB) collision checks between player and all blocks in the course. Check for ground collision to set grounded state and prevent falling through platforms. Check for wall collisions on all sides to block horizontal movement into solid blocks. Implement void detection (falling below Y threshold) that triggers respawn at last checkpoint or start position."
+        },
+        {
+          "path": "frontend/src/utils/collision.ts",
+          "operation": "create",
+          "description": "Create collision utility module with functions for AABB collision detection. Export functions: checkAABBCollision for testing overlap between two boxes, getGroundCollision for detecting if player is standing on a block, getWallCollisions for detecting horizontal collision on each axis, and isInVoid for checking if player has fallen below the map."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add checkpoint system that saves progress and enables respawning",
+      "acceptanceCriteria": [
+        "Checkpoints are visually marked in the game world",
+        "Reaching a checkpoint triggers a save event",
+        "Falling or dying respawns player at last checkpoint",
+        "Backend persists checkpoint progress for authenticated users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/Checkpoint.tsx",
+          "operation": "create",
+          "description": "Create Checkpoint component that renders a visually distinct checkpoint marker using a glowing cube with the checkpoint texture from frontend/public/assets/generated/checkpoint-marker.dim_256x256.png. Implement collision detection to trigger checkpoint activation when player enters the checkpoint bounds. On activation, call the reachCheckpointMutation from useQueries to persist the checkpoint to backend. Apply emissive material and animation to make checkpoint visually prominent."
+        },
+        {
+          "path": "frontend/src/components/game/ParkourCourse.tsx",
+          "operation": "modify",
+          "description": "Add Checkpoint components at strategic positions within the course layout. Place checkpoints after challenging sections and before major difficulty spikes. Pass checkpoint positions and course ID to Checkpoint components."
+        },
+        {
+          "path": "frontend/src/components/game/Player.tsx",
+          "operation": "modify",
+          "description": "Add checkpoint respawn logic to Player component. When void detection triggers (player falls off map), respawn player at last saved checkpoint position if available, otherwise respawn at course start position. Fetch last checkpoint using useCheckpointQuery on component mount for authenticated users to restore progress from previous sessions."
+        },
+        {
+          "path": "frontend/src/components/game/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Add checkpoint state management to GameCanvas that tracks the current active checkpoint position. Pass checkpoint state and update function down to Player and Checkpoint components for coordinated respawn behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Implement timer system that tracks course completion time",
+      "acceptanceCriteria": [
+        "Timer starts when player begins the course",
+        "Timer displays continuously during gameplay",
+        "Timer stops when player reaches the end",
+        "Time is shown in minutes:seconds format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/GameTimer.tsx",
+          "operation": "create",
+          "description": "Create GameTimer component that manages elapsed time state. Start timer when course begins (player moves from start position). Update timer using setInterval or requestAnimationFrame. Stop timer when player reaches finish area. Format time as MM:SS for display. Render timer as HUD overlay positioned in top-center of screen with clear, large typography."
+        },
+        {
+          "path": "frontend/src/components/game/FinishArea.tsx",
+          "operation": "create",
+          "description": "Create FinishArea component that renders the course finish zone as a visually distinct area using bright blocks. Implement collision detection to detect when player enters finish zone. On finish detection, emit finish event that stops the timer and triggers course completion flow. Display completion message and final time."
+        },
+        {
+          "path": "frontend/src/components/game/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Add timer state management to GameCanvas and integrate GameTimer component as HUD overlay. Pass timer start/stop control to Player and FinishArea components. Handle course completion event by stopping timer and calling completeCourse mutation with final time."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Create leaderboard system for comparing completion times",
+      "acceptanceCriteria": [
+        "Leaderboard displays top times for each course",
+        "Players can view their personal best times",
+        "Times are sorted from fastest to slowest"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/Leaderboard.tsx",
+          "operation": "create",
+          "description": "Create Leaderboard component that displays top completion times for a course. Fetch leaderboard data using useLeaderboardQuery hook with courseId parameter. Render sorted list of times with rank, player identifier (truncated Principal), and formatted time. Highlight authenticated user's entry if present. Display loading state while fetching and empty state if no times exist."
+        },
+        {
+          "path": "frontend/src/components/game/CourseCompleteModal.tsx",
+          "operation": "create",
+          "description": "Create CourseCompleteModal component that displays when player finishes the course. Show completion message, final time, and rank compared to leaderboard. Include Leaderboard component to show top times. Provide buttons to retry course or return to menu. Trigger completeCourse mutation to submit time to backend when modal opens for authenticated users."
+        },
+        {
+          "path": "frontend/src/components/game/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Add course completion modal state to GameCanvas. When FinishArea triggers completion, open CourseCompleteModal with final time and course ID. Pass completion mutation function to modal for submitting time to backend leaderboard."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add leaderboard route that renders a dedicated LeaderboardPage component showing leaderboards for all courses. Wire route into router configuration."
+        },
+        {
+          "path": "frontend/src/pages/LeaderboardPage.tsx",
+          "operation": "create",
+          "description": "Create LeaderboardPage that displays global leaderboards outside of active gameplay. Show leaderboards for each available course with course name, description, and Leaderboard component. Allow players to view all course leaderboards without being in-game."
+        }
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "summary": "Retain Internet Identity authentication for saving progress and leaderboard times",
+      "acceptanceCriteria": [
+        "Players can log in using Internet Identity",
+        "Authenticated players' progress persists across sessions",
+        "Guest players can play but progress is not saved",
+        "Login state is clearly indicated in the game UI"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/Header.tsx",
+          "operation": "modify",
+          "description": "Update Header component to display game branding (Parkour Blocks logo/title) and retain Internet Identity login/logout functionality. Remove e-waste navigation links and replace with game-relevant links: Play, Leaderboard, and authentication status. Ensure login button is prominent for guest users."
+        },
+        {
+          "path": "frontend/src/components/game/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Add authentication state awareness to GameCanvas using useInternetIdentity hook. Display login prompt overlay for guest users indicating that progress and times will not be saved. For authenticated users, automatically load saved checkpoint on mount. Conditionally enable checkpoint saving and completion time submission based on authentication state."
+        },
+        {
+          "path": "frontend/src/components/game/AuthPrompt.tsx",
+          "operation": "create",
+          "description": "Create AuthPrompt component that displays a non-intrusive overlay message for guest players explaining that progress won't be saved and encouraging login. Show Internet Identity login button. Allow dismissal so guests can continue playing. Position overlay in a corner or top area without blocking gameplay view."
+        }
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "summary": "Design vibrant gaming visual theme with bright colors and modern HUD",
+      "acceptanceCriteria": [
+        "Block textures use bright, saturated colors appropriate for a game",
+        "UI overlays are clear and don't obstruct gameplay",
+        "HUD displays timer, checkpoint status, and relevant game info",
+        "Visual style is cohesive and evokes an energetic gaming atmosphere"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Replace earth-tone color palette with vibrant game-focused colors using bright primary colors (electric blue, neon green, energetic orange) for UI elements. Update CSS variables for buttons, backgrounds, and accents to create a high-energy gaming aesthetic. Ensure contrast ratios support readability for HUD overlays on 3D backgrounds."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Update Tailwind theme configuration with bright, saturated colors for game UI. Define custom colors for HUD elements, button states, and accent colors that evoke gaming energy. Configure extended utilities for game-specific UI needs like semi-transparent overlays and glowing effects."
+        },
+        {
+          "path": "frontend/src/components/game/HUD.tsx",
+          "operation": "create",
+          "description": "Create HUD component that renders all in-game UI overlays including timer display (top-center), checkpoint indicator (shows last checkpoint reached), and optional controls hint (for first-time players). Use bold, clear typography with subtle shadows or outlines for readability over 3D scene. Position elements to avoid obstructing central gameplay view. Apply bright accent colors for important information."
+        },
+        {
+          "path": "frontend/src/components/game/GameCanvas.tsx",
+          "operation": "modify",
+          "description": "Integrate HUD component into GameCanvas as a permanent overlay. Pass game state (timer, checkpoint status, controls visibility) to HUD for display. Ensure HUD renders above 3D canvas but allows pointer events to pass through to game."
+        },
+        {
           "path": "frontend/src/components/Footer.tsx",
           "operation": "modify",
-          "description": "Add a contact information section to the footer grid displaying the owner's name 'Abhishek Sharma' and phone number '7014807178'. Integrate the contact section into the existing three-column grid layout without removing the caffeine.ai attribution link. Use the existing earth-tone color palette and typography. Include a Phone icon from lucide-react for visual consistency with other footer sections. Ensure the contact details are clearly formatted and accessible."
+          "description": "Update Footer component to reflect Parkour Blocks branding and game context. Replace e-waste-related links and content with game information, support links, and attribution. Maintain contact and caffeine.ai attribution but update text to fit gaming context."
         }
       ]
     }

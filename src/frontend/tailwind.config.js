@@ -17,7 +17,7 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                display: ['Inter', 'system-ui', 'sans-serif'],
+                display: ['Orbitron', 'Inter', 'system-ui', 'sans-serif'],
             },
             colors: {
                 border: 'oklch(var(--border))',
@@ -77,17 +77,25 @@ export default {
                 sm: 'calc(var(--radius) - 4px)'
             },
             boxShadow: {
-                xs: '0 1px 2px 0 rgba(0,0,0,0.05)',
-                'earth': '0 4px 6px -1px rgba(76, 110, 68, 0.1), 0 2px 4px -1px rgba(76, 110, 68, 0.06)',
+                'glow': '0 0 20px rgba(59, 130, 246, 0.5)',
+                'glow-lg': '0 0 40px rgba(59, 130, 246, 0.6)',
             },
             keyframes: {
                 'accordion-down': {
-                    from: { height: '0' },
-                    to: { height: 'var(--radix-accordion-content-height)' }
+                    from: {
+                        height: '0'
+                    },
+                    to: {
+                        height: 'var(--radix-accordion-content-height)'
+                    }
                 },
                 'accordion-up': {
-                    from: { height: 'var(--radix-accordion-content-height)' },
-                    to: { height: '0' }
+                    from: {
+                        height: 'var(--radix-accordion-content-height)'
+                    },
+                    to: {
+                        height: '0'
+                    }
                 }
             },
             animation: {

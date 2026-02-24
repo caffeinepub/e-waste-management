@@ -1,69 +1,59 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useActor } from './useActor';
-import type { EwasteItem, DisposalCenter, UserImpactStats } from '../backend';
+import type { Checkpoint, LeaderboardEntry } from '../backend';
 
-export function useGetUserEwasteItems() {
+export function useCheckpointQuery() {
   const { actor, isFetching } = useActor();
 
-  return useQuery<EwasteItem[]>({
-    queryKey: ['userEwasteItems'],
+  return useQuery<Checkpoint | null>({
+    queryKey: ['checkpoint'],
     queryFn: async () => {
-      if (!actor) return [];
-      return actor.getUserEwasteItems();
+      if (!actor) return null;
+      return actor.getCheckpoint();
     },
     enabled: !!actor && !isFetching,
   });
 }
 
-export function useAddEwasteItem() {
+export function useLeaderboardQuery(courseId: bigint) {
+  const { actor, isFetching } = useActor();
+
+  return useQuery<LeaderboardEntry[]>({
+    queryKey: ['leaderboard', courseId.toString()],
+    queryFn: async () => {
+      if (!actor) return [];
+      return actor.getLeaderboard(courseId);
+    },
+    enabled: !!actor && !isFetching,
+  });
+}
+
+export function useReachCheckpointMutation() {
   const { actor } = useActor();
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: async (data: {
-      itemType: string;
-      brand: string;
-      condition: string;
-      method: string;
-    }) => {
+    mutationFn: async (data: { position: [number, number, number]; courseId: bigint }) => {
       if (!actor) throw new Error('Actor not initialized');
-      return actor.addEwasteItem(data.itemType, data.brand, data.condition, data.method);
+      return actor.reachCheckpoint(data.position, data.courseId);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['userEwasteItems'] });
-      queryClient.invalidateQueries({ queryKey: ['userImpactStats'] });
+      queryClient.invalidateQueries({ queryKey: ['checkpoint'] });
     },
   });
 }
 
-export function useGetAllDisposalCenters() {
-  const { actor, isFetching } = useActor();
+export function useCompletCourseMutation() {
+  const { actor } = useActor();
+  const queryClient = useQueryClient();
 
-  return useQuery<DisposalCenter[]>({
-    queryKey: ['disposalCenters'],
-    queryFn: async () => {
-      if (!actor) return [];
-      return actor.getAllDisposalCenters();
+  return useMutation({
+    mutationFn: async (courseId: bigint) => {
+      if (!actor) throw new Error('Actor not initialized');
+      return actor.completeCourse(courseId);
     },
-    enabled: !!actor && !isFetching,
-  });
-}
-
-export function useGetUserImpactStats() {
-  const { actor, isFetching } = useActor();
-
-  return useQuery<UserImpactStats>({
-    queryKey: ['userImpactStats'],
-    queryFn: async () => {
-      if (!actor) {
-        return {
-          totalItemsDisposed: BigInt(0),
-          estimatedEnvironmentalImpact: BigInt(0),
-          disposalActivityOverTime: [],
-        };
-      }
-      return actor.getUserImpactStats();
+    onSuccess: (_, courseId) => {
+      queryClient.invalidateQueries({ queryKey: ['leaderboard', courseId.toString()] });
     },
-    enabled: !!actor && !isFetching,
   });
 }

@@ -1,10 +1,6 @@
 import { createRouter, createRoute, createRootRoute, RouterProvider, Outlet } from '@tanstack/react-router';
-import { useInternetIdentity } from './hooks/useInternetIdentity';
-import HomePage from './pages/HomePage';
-import SubmitItemPage from './pages/SubmitItemPage';
-import DashboardPage from './pages/DashboardPage';
-import DisposalCentersPage from './pages/DisposalCentersPage';
-import ImpactPage from './pages/ImpactPage';
+import GamePage from './pages/GamePage';
+import LeaderboardPage from './pages/LeaderboardPage';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import { Toaster } from '@/components/ui/sonner';
@@ -30,39 +26,18 @@ const rootRoute = createRootRoute({
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: HomePage,
+  component: GamePage,
 });
 
-const submitRoute = createRoute({
+const leaderboardRoute = createRoute({
   getParentRoute: () => rootRoute,
-  path: '/submit',
-  component: SubmitItemPage,
-});
-
-const dashboardRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/dashboard',
-  component: DashboardPage,
-});
-
-const centersRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/centers',
-  component: DisposalCentersPage,
-});
-
-const impactRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/impact',
-  component: ImpactPage,
+  path: '/leaderboard',
+  component: LeaderboardPage,
 });
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
-  submitRoute,
-  dashboardRoute,
-  centersRoute,
-  impactRoute,
+  leaderboardRoute,
 ]);
 
 const router = createRouter({ routeTree });
@@ -75,7 +50,7 @@ declare module '@tanstack/react-router' {
 
 export default function App() {
   return (
-    <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <RouterProvider router={router} />
     </ThemeProvider>
   );

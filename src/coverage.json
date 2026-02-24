@@ -1,35 +1,243 @@
 {
   "kind": "coverage_report",
   "version": "1.0",
-  "generatedAt": "2026-02-22T15:23:04.650Z",
+  "generatedAt": "2026-02-24T02:52:17.135Z",
   "sources": {
     "buildRequest": true,
     "implementationPlan": true
   },
   "requirements": {
-    "total": 1,
-    "implemented": 1,
+    "total": 11,
+    "implemented": 11,
     "items": [
       {
-        "id": "REQ-9",
-        "summary": "Add a contact details section to the footer or a dedicated contact page displaying the owner's name 'Abhishek Sharma' and phone number '7014807178'",
+        "id": "REQ-10",
+        "summary": "Replace the entire application with a 3D parkour game built using React Three Fiber and Three.js, removing all e-waste management functionality",
         "status": "implemented",
         "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/SubmitItemPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/DisposalCentersPage.tsx",
+          "frontend/src/pages/ImpactPage.tsx",
+          "frontend/src/components/EwasteItemCard.tsx",
+          "frontend/src/components/DisposalCenterCard.tsx",
+          "frontend/src/components/ImpactStatsCard.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/GamePage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/pages/HomePage.tsx",
+          "frontend/src/pages/SubmitItemPage.tsx",
+          "frontend/src/pages/DashboardPage.tsx",
+          "frontend/src/pages/DisposalCentersPage.tsx",
+          "frontend/src/pages/ImpactPage.tsx",
+          "frontend/src/components/EwasteItemCard.tsx",
+          "frontend/src/components/DisposalCenterCard.tsx",
+          "frontend/src/components/ImpactStatsCard.tsx",
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/pages/GamePage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Create a 3D block-based environment using voxel/cube geometry that resembles Minecraft's blocky aesthetic with textured blocks for platforms, walls, and obstacles",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/GameCanvas.tsx",
+          "frontend/src/components/game/Block.tsx",
+          "frontend/src/components/game/ParkourCourse.tsx",
+          "frontend/src/utils/blockTextures.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/GameCanvas.tsx",
+          "frontend/src/components/game/Block.tsx",
+          "frontend/src/components/game/ParkourCourse.tsx",
+          "frontend/src/utils/blockTextures.ts"
+        ]
+      },
+      {
+        "id": "REQ-12",
+        "summary": "Implement first-person camera controls allowing players to look around using mouse movement and navigate using WASD keyboard controls",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/Player.tsx",
+          "frontend/src/hooks/useKeyboardControls.ts",
+          "frontend/src/hooks/usePointerLock.ts",
+          "frontend/src/components/game/FirstPersonCamera.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/Player.tsx",
+          "frontend/src/hooks/useKeyboardControls.ts"
+        ]
+      },
+      {
+        "id": "REQ-13",
+        "summary": "Add jumping mechanics with spacebar control and gravity physics for parkour movement, including double-jump or sprint-jump capabilities",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/Player.tsx",
+          "frontend/src/utils/physics.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/Player.tsx"
+        ]
+      },
+      {
+        "id": "REQ-14",
+        "summary": "Design parkour levels with platforming challenges including gaps to jump across, elevated platforms, wall jumps, and obstacle courses requiring precise movement",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/ParkourCourse.tsx",
+          "frontend/src/data/courseLayouts.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/ParkourCourse.tsx",
+          "frontend/src/data/courseLayouts.ts"
+        ]
+      },
+      {
+        "id": "REQ-15",
+        "summary": "Implement collision detection so the player can stand on blocks, collide with walls, and fall off edges into void or respawn areas",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/Player.tsx",
+          "frontend/src/utils/collision.ts"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/Player.tsx"
+        ]
+      },
+      {
+        "id": "REQ-16",
+        "summary": "Add checkpoint system that saves player progress at specific locations in the parkour course, allowing players to respawn at the last checkpoint reached instead of the start",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/Checkpoint.tsx",
+          "frontend/src/components/game/ParkourCourse.tsx",
+          "frontend/src/components/game/Player.tsx",
+          "frontend/src/components/game/GameCanvas.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/Checkpoint.tsx",
+          "frontend/src/components/game/ParkourCourse.tsx",
+          "frontend/src/components/game/Player.tsx",
+          "frontend/src/components/game/GameCanvas.tsx"
+        ]
+      },
+      {
+        "id": "REQ-17",
+        "summary": "Implement a timer system that tracks how long it takes players to complete parkour courses, displaying elapsed time during gameplay",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/GameTimer.tsx",
+          "frontend/src/components/game/FinishArea.tsx",
+          "frontend/src/components/game/GameCanvas.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/GameCanvas.tsx"
+        ]
+      },
+      {
+        "id": "REQ-18",
+        "summary": "Create a leaderboard system that stores and displays the fastest completion times for each parkour course, allowing authenticated players to compare their performance",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/game/Leaderboard.tsx",
+          "frontend/src/components/game/CourseCompleteModal.tsx",
+          "frontend/src/components/game/GameCanvas.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/LeaderboardPage.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/game/Leaderboard.tsx",
+          "frontend/src/components/game/CourseCompleteModal.tsx",
+          "frontend/src/components/game/GameCanvas.tsx",
+          "frontend/src/App.tsx",
+          "frontend/src/pages/LeaderboardPage.tsx"
+        ]
+      },
+      {
+        "id": "REQ-19",
+        "summary": "Retain Internet Identity authentication to allow players to save their progress, checkpoint locations, and leaderboard times across sessions",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/game/GameCanvas.tsx",
+          "frontend/src/components/game/AuthPrompt.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/components/Header.tsx",
+          "frontend/src/components/game/GameCanvas.tsx",
+          "frontend/src/components/game/AuthPrompt.tsx"
+        ]
+      },
+      {
+        "id": "REQ-20",
+        "summary": "Design a vibrant, game-focused visual theme with bright, colorful block textures and a modern gaming UI that uses bold colors, clear typography, and intuitive HUD elements for health, timer, and checkpoint indicators",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/game/HUD.tsx",
+          "frontend/src/components/game/GameCanvas.tsx",
           "frontend/src/components/Footer.tsx"
         ],
         "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/components/game/HUD.tsx",
+          "frontend/src/components/game/GameCanvas.tsx",
           "frontend/src/components/Footer.tsx"
         ]
       }
     ]
   },
   "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
     "build-request.json",
-    "build-template/README.md",
     "feature_evidence.json",
     "frontend-file-summaries.txt",
     "frontend-implementation-plan.json",
+    "frontend/public/assets/generated/checkpoint-marker.dim_256x256.png",
+    "frontend/public/assets/generated/grass-block.dim_256x256.png",
+    "frontend/public/assets/generated/stone-block.dim_256x256.png",
+    "frontend/public/assets/generated/wood-block.dim_256x256.png",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/DisposalCenterCard.tsx",
+    "frontend/src/components/EwasteItemCard.tsx",
     "frontend/src/components/Footer.tsx",
+    "frontend/src/components/Header.tsx",
+    "frontend/src/components/ImpactStatsCard.tsx",
+    "frontend/src/components/game/AuthPrompt.tsx",
+    "frontend/src/components/game/Block.tsx",
+    "frontend/src/components/game/Checkpoint.tsx",
+    "frontend/src/components/game/CourseCompleteModal.tsx",
+    "frontend/src/components/game/GameCanvas.tsx",
+    "frontend/src/components/game/HUD.tsx",
+    "frontend/src/components/game/Leaderboard.tsx",
+    "frontend/src/components/game/ParkourCourse.tsx",
+    "frontend/src/components/game/Player.tsx",
+    "frontend/src/data/courseLayouts.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useKeyboardControls.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/DisposalCentersPage.tsx",
+    "frontend/src/pages/GamePage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/src/pages/ImpactPage.tsx",
+    "frontend/src/pages/LeaderboardPage.tsx",
+    "frontend/src/pages/SubmitItemPage.tsx",
+    "frontend/src/utils/blockTextures.ts",
+    "frontend/tailwind.config.js",
     "project_state.json",
     "scratch/component-selection.json",
     "spec.md",

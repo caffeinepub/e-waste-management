@@ -1,39 +1,235 @@
 {
   "kind": "build_request",
-  "title": "Add contact details section with owner information",
+  "title": "Create Minecraft-style parkour game",
+  "projectName": "Parkour Blocks",
   "priority": "normal",
   "requirements": [
     {
-      "id": "REQ-9",
-      "text": "Add a contact details section to the footer or a dedicated contact page displaying the owner's name 'Abhishek Sharma' and phone number '7014807178'",
-      "target": "frontend",
+      "id": "REQ-10",
+      "text": "Replace the entire application with a 3D parkour game built using React Three Fiber and Three.js, removing all e-waste management functionality",
+      "target": "both",
       "source": {
         "messageIds": [
-          "msg-latest"
+          "msg-last"
         ],
         "quotes": [
-          "ADD contact DETAILS OF MINE LIKE MMY NAMME ABHISHEK SHARMA AND MY NO. 7014807178"
+          "Create a game like minecraft but only Parkour mode only"
         ]
       },
       "acceptanceCriteria": [
-        "Contact section displays 'Abhishek Sharma' as the contact name",
-        "Contact section displays phone number '7014807178' with appropriate formatting",
-        "Contact information is visible and accessible to all users",
-        "Contact section follows the existing earthy design theme with appropriate spacing and typography"
+        "All existing e-waste routes and components are removed",
+        "Backend stores only game-related data (player progress, times, checkpoints)",
+        "Frontend renders a 3D game environment using React Three Fiber"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a 3D block-based environment using voxel/cube geometry that resembles Minecraft's blocky aesthetic with textured blocks for platforms, walls, and obstacles",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Create a game like minecraft but only Parkour mode only"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Environment uses cube meshes to represent blocks",
+        "Blocks have distinct textures (grass, stone, wood, etc.)",
+        "Multiple block types are visually distinguishable"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement first-person camera controls allowing players to look around using mouse movement and navigate using WASD keyboard controls",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Parkour mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Mouse movement controls camera rotation",
+        "WASD keys move the player character forward/backward/left/right",
+        "Camera follows player position smoothly"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Add jumping mechanics with spacebar control and gravity physics for parkour movement, including double-jump or sprint-jump capabilities",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Parkour mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Spacebar triggers jump action",
+        "Player experiences realistic gravity and falls",
+        "Jump height and distance support parkour challenges",
+        "Player can chain jumps for parkour sequences"
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Design parkour levels with platforming challenges including gaps to jump across, elevated platforms, wall jumps, and obstacle courses requiring precise movement",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Parkour mode only"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Multiple platforms at varying heights exist in the environment",
+        "Gaps between platforms require precise jumping",
+        "At least one complete parkour course is playable",
+        "Obstacles challenge player timing and accuracy"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement collision detection so the player can stand on blocks, collide with walls, and fall off edges into void or respawn areas",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Parkour mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Player stands on solid blocks without falling through",
+        "Player cannot walk through walls or obstacles",
+        "Falling off the map triggers respawn at checkpoint or start",
+        "Collision boundaries are consistent and predictable"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add checkpoint system that saves player progress at specific locations in the parkour course, allowing players to respawn at the last checkpoint reached instead of the start",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Parkour mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Checkpoints are visually marked in the game world",
+        "Reaching a checkpoint triggers a save event",
+        "Falling or dying respawns player at last checkpoint",
+        "Backend persists checkpoint progress for authenticated users"
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Implement a timer system that tracks how long it takes players to complete parkour courses, displaying elapsed time during gameplay",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Parkour mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Timer starts when player begins the course",
+        "Timer displays continuously during gameplay",
+        "Timer stops when player reaches the end",
+        "Time is shown in minutes:seconds format"
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Create a leaderboard system that stores and displays the fastest completion times for each parkour course, allowing authenticated players to compare their performance",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "Parkour mode"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores completion times with player identity",
+        "Leaderboard displays top times for each course",
+        "Players can view their personal best times",
+        "Times are sorted from fastest to slowest"
+      ]
+    },
+    {
+      "id": "REQ-19",
+      "text": "Retain Internet Identity authentication to allow players to save their progress, checkpoint locations, and leaderboard times across sessions",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Players can log in using Internet Identity",
+        "Authenticated players' progress persists across sessions",
+        "Guest players can play but progress is not saved",
+        "Login state is clearly indicated in the game UI"
+      ]
+    },
+    {
+      "id": "REQ-20",
+      "text": "Design a vibrant, game-focused visual theme with bright, colorful block textures and a modern gaming UI that uses bold colors, clear typography, and intuitive HUD elements for health, timer, and checkpoint indicators",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Block textures use bright, saturated colors appropriate for a game",
+        "UI overlays are clear and don't obstruct gameplay",
+        "HUD displays timer, checkpoint status, and relevant game info",
+        "Visual style is cohesive and evokes an energetic gaming atmosphere"
       ]
     }
   ],
   "constraints": [
-    "Must maintain the existing footer structure and caffeine.ai attribution link",
-    "Must follow the existing earth-tone color palette and design system"
+    "Must use React Three Fiber and Three.js for 3D rendering",
+    "Must use Motoko for backend",
+    "Must maintain single-actor backend architecture",
+    "Must preserve Internet Identity authentication integration",
+    "Cannot use WebSockets or real-time multiplayer features",
+    "Cannot use external game engines (Unity, Unreal, Godot)"
   ],
   "nonGoals": [
-    "Implementing a contact form or email functionality",
-    "Adding multiple contact methods beyond the provided phone number",
-    "Creating an interactive phone dialer"
+    "Building or crafting mechanics (Minecraft creative/survival mode)",
+    "Block breaking or placement functionality",
+    "Inventory system",
+    "Mobs or enemy AI",
+    "Multiplayer or real-time co-op features",
+    "Procedural world generation",
+    "Resource gathering or crafting recipes",
+    "Day/night cycle or weather systems"
   ],
   "imageRequirements": {
-    "required": [],
+    "required": [
+      "Grass block texture with green top and dirt sides for platform blocks (grass-block.dim_256x256.png)",
+      "Stone block texture with grey rocky surface for obstacle blocks (stone-block.dim_256x256.png)",
+      "Wood plank texture with brown horizontal grain for structural blocks (wood-block.dim_256x256.png)",
+      "Glowing checkpoint marker texture with bright cyan/blue energy effect (checkpoint-marker.dim_256x256.png)"
+    ],
     "edits": []
   }
 }

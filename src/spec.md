@@ -1,12 +1,19 @@
 # Specification
 
 ## Summary
-**Goal:** Add contact details section displaying owner information (name and phone number).
+**Goal:** Transform the e-waste management application into a 3D Minecraft-style parkour game using React Three Fiber.
 
 **Planned changes:**
-- Add contact details section to the footer or create a dedicated contact area
-- Display owner name "Abhishek Sharma"
-- Display phone number "7014807178" with appropriate formatting
-- Style contact section to match existing earthy design theme
+- Replace all e-waste functionality with a 3D parkour game
+- Create block-based environment with textured cubes (grass, stone, wood)
+- Implement first-person camera controls (mouse look, WASD movement)
+- Add jumping mechanics with spacebar and gravity physics
+- Design parkour levels with platforms, gaps, and obstacles
+- Implement collision detection for blocks, walls, and edges
+- Add checkpoint system for saving progress
+- Implement timer system to track course completion time
+- Create leaderboard system for fastest completion times
+- Retain Internet Identity authentication for saving progress
+- Design vibrant gaming UI with HUD elements (timer, checkpoints)
 
-**User-visible outcome:** Users can view the owner's contact information (name and phone number) in an accessible section of the website.
+**User-visible outcome:** Users can play a 3D parkour game with blocky Minecraft-style graphics, jumping across platforms and obstacles in first-person view, with their progress and best times saved via Internet Identity authentication.

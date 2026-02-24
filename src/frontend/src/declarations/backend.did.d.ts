@@ -10,35 +10,20 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
-export interface DisposalCenter {
-  'name' : string,
-  'acceptedItems' : Array<string>,
-  'address' : string,
-  'contactDetails' : string,
+export interface Checkpoint {
+  'position' : [number, number, number],
+  'courseId' : bigint,
 }
-export interface EwasteItem {
-  'method' : string,
-  'user' : Principal,
-  'itemType' : string,
-  'brand' : string,
-  'disposalDate' : Time,
-  'condition' : string,
-}
+export interface LeaderboardEntry { 'time' : Time, 'user' : Principal }
 export type Time = bigint;
-export interface UserImpactStats {
-  'totalItemsDisposed' : bigint,
-  'disposalActivityOverTime' : Array<[string, Time]>,
-  'estimatedEnvironmentalImpact' : bigint,
-}
 export interface _SERVICE {
-  'addDisposalCenter' : ActorMethod<
-    [string, string, Array<string>, string],
+  'completeCourse' : ActorMethod<[bigint], undefined>,
+  'getCheckpoint' : ActorMethod<[], [] | [Checkpoint]>,
+  'getLeaderboard' : ActorMethod<[bigint], Array<LeaderboardEntry>>,
+  'reachCheckpoint' : ActorMethod<
+    [[number, number, number], bigint],
     undefined
   >,
-  'addEwasteItem' : ActorMethod<[string, string, string, string], undefined>,
-  'getAllDisposalCenters' : ActorMethod<[], Array<DisposalCenter>>,
-  'getUserEwasteItems' : ActorMethod<[], Array<EwasteItem>>,
-  'getUserImpactStats' : ActorMethod<[], UserImpactStats>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

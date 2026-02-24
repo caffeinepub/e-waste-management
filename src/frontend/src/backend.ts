@@ -89,105 +89,83 @@ export class ExternalBlob {
         return this;
     }
 }
-export type Time = bigint;
-export interface UserImpactStats {
-    totalItemsDisposed: bigint;
-    disposalActivityOverTime: Array<[string, Time]>;
-    estimatedEnvironmentalImpact: bigint;
-}
-export interface EwasteItem {
-    method: string;
+export interface LeaderboardEntry {
+    time: Time;
     user: Principal;
-    itemType: string;
-    brand: string;
-    disposalDate: Time;
-    condition: string;
 }
-export interface DisposalCenter {
-    name: string;
-    acceptedItems: Array<string>;
-    address: string;
-    contactDetails: string;
+export type Time = bigint;
+export interface Checkpoint {
+    position: [number, number, number];
+    courseId: bigint;
 }
 export interface backendInterface {
-    addDisposalCenter(name: string, address: string, acceptedItems: Array<string>, contactDetails: string): Promise<void>;
-    addEwasteItem(itemType: string, brand: string, condition: string, method: string): Promise<void>;
-    getAllDisposalCenters(): Promise<Array<DisposalCenter>>;
-    getUserEwasteItems(): Promise<Array<EwasteItem>>;
-    getUserImpactStats(): Promise<UserImpactStats>;
+    completeCourse(courseId: bigint): Promise<void>;
+    getCheckpoint(): Promise<Checkpoint | null>;
+    getLeaderboard(courseId: bigint): Promise<Array<LeaderboardEntry>>;
+    reachCheckpoint(position: [number, number, number], courseId: bigint): Promise<void>;
 }
+import type { Checkpoint as _Checkpoint } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
-    async addDisposalCenter(arg0: string, arg1: string, arg2: Array<string>, arg3: string): Promise<void> {
+    async completeCourse(arg0: bigint): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.addDisposalCenter(arg0, arg1, arg2, arg3);
+                const result = await this.actor.completeCourse(arg0);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.addDisposalCenter(arg0, arg1, arg2, arg3);
+            const result = await this.actor.completeCourse(arg0);
             return result;
         }
     }
-    async addEwasteItem(arg0: string, arg1: string, arg2: string, arg3: string): Promise<void> {
+    async getCheckpoint(): Promise<Checkpoint | null> {
         if (this.processError) {
             try {
-                const result = await this.actor.addEwasteItem(arg0, arg1, arg2, arg3);
+                const result = await this.actor.getCheckpoint();
+                return from_candid_opt_n1(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getCheckpoint();
+            return from_candid_opt_n1(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async getLeaderboard(arg0: bigint): Promise<Array<LeaderboardEntry>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getLeaderboard(arg0);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.addEwasteItem(arg0, arg1, arg2, arg3);
+            const result = await this.actor.getLeaderboard(arg0);
             return result;
         }
     }
-    async getAllDisposalCenters(): Promise<Array<DisposalCenter>> {
+    async reachCheckpoint(arg0: [number, number, number], arg1: bigint): Promise<void> {
         if (this.processError) {
             try {
-                const result = await this.actor.getAllDisposalCenters();
+                const result = await this.actor.reachCheckpoint(arg0, arg1);
                 return result;
             } catch (e) {
                 this.processError(e);
                 throw new Error("unreachable");
             }
         } else {
-            const result = await this.actor.getAllDisposalCenters();
+            const result = await this.actor.reachCheckpoint(arg0, arg1);
             return result;
         }
     }
-    async getUserEwasteItems(): Promise<Array<EwasteItem>> {
-        if (this.processError) {
-            try {
-                const result = await this.actor.getUserEwasteItems();
-                return result;
-            } catch (e) {
-                this.processError(e);
-                throw new Error("unreachable");
-            }
-        } else {
-            const result = await this.actor.getUserEwasteItems();
-            return result;
-        }
-    }
-    async getUserImpactStats(): Promise<UserImpactStats> {
-        if (this.processError) {
-            try {
-                const result = await this.actor.getUserImpactStats();
-                return result;
-            } catch (e) {
-                this.processError(e);
-                throw new Error("unreachable");
-            }
-        } else {
-            const result = await this.actor.getUserImpactStats();
-            return result;
-        }
-    }
+}
+function from_candid_opt_n1(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Checkpoint]): Checkpoint | null {
+    return value.length === 0 ? null : value[0];
 }
 export interface CreateActorOptions {
     agent?: Agent;

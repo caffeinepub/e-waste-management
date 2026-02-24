@@ -1,7 +1,7 @@
 import { useNavigate } from '@tanstack/react-router';
 import { useInternetIdentity } from '../hooks/useInternetIdentity';
 import { Button } from '@/components/ui/button';
-import { Leaf, Menu, X } from 'lucide-react';
+import { Gamepad2, Menu, X } from 'lucide-react';
 import { useState } from 'react';
 
 export default function Header() {
@@ -20,14 +20,9 @@ export default function Header() {
   };
 
   const navItems = [
-    { label: 'Home', path: '/', public: true },
-    { label: 'Disposal Centers', path: '/centers', public: true },
-    { label: 'Submit Item', path: '/submit', public: false },
-    { label: 'Dashboard', path: '/dashboard', public: false },
-    { label: 'My Impact', path: '/impact', public: false },
+    { label: 'Play', path: '/' },
+    { label: 'Leaderboard', path: '/leaderboard' },
   ];
-
-  const visibleNavItems = navItems.filter(item => item.public || isAuthenticated);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -37,13 +32,13 @@ export default function Header() {
             onClick={() => navigate({ to: '/' })}
             className="flex items-center gap-2 font-bold text-xl text-primary hover:opacity-80 transition-opacity"
           >
-            <Leaf className="h-6 w-6" />
-            <span className="hidden sm:inline">EcoWaste</span>
+            <Gamepad2 className="h-6 w-6" />
+            <span className="hidden sm:inline">Parkour Blocks</span>
           </button>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-6">
-            {visibleNavItems.map((item) => (
+            {navItems.map((item) => (
               <button
                 key={item.path}
                 onClick={() => navigate({ to: item.path })}
@@ -89,7 +84,7 @@ export default function Header() {
         {mobileMenuOpen && (
           <div className="md:hidden py-4 border-t border-border/40">
             <nav className="flex flex-col gap-4">
-              {visibleNavItems.map((item) => (
+              {navItems.map((item) => (
                 <button
                   key={item.path}
                   onClick={() => {

@@ -8,81 +8,57 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const DisposalCenter = IDL.Record({
-  'name' : IDL.Text,
-  'acceptedItems' : IDL.Vec(IDL.Text),
-  'address' : IDL.Text,
-  'contactDetails' : IDL.Text,
+export const Checkpoint = IDL.Record({
+  'position' : IDL.Tuple(IDL.Float64, IDL.Float64, IDL.Float64),
+  'courseId' : IDL.Nat,
 });
 export const Time = IDL.Int;
-export const EwasteItem = IDL.Record({
-  'method' : IDL.Text,
+export const LeaderboardEntry = IDL.Record({
+  'time' : Time,
   'user' : IDL.Principal,
-  'itemType' : IDL.Text,
-  'brand' : IDL.Text,
-  'disposalDate' : Time,
-  'condition' : IDL.Text,
-});
-export const UserImpactStats = IDL.Record({
-  'totalItemsDisposed' : IDL.Nat,
-  'disposalActivityOverTime' : IDL.Vec(IDL.Tuple(IDL.Text, Time)),
-  'estimatedEnvironmentalImpact' : IDL.Nat,
 });
 
 export const idlService = IDL.Service({
-  'addDisposalCenter' : IDL.Func(
-      [IDL.Text, IDL.Text, IDL.Vec(IDL.Text), IDL.Text],
+  'completeCourse' : IDL.Func([IDL.Nat], [], []),
+  'getCheckpoint' : IDL.Func([], [IDL.Opt(Checkpoint)], ['query']),
+  'getLeaderboard' : IDL.Func(
+      [IDL.Nat],
+      [IDL.Vec(LeaderboardEntry)],
+      ['query'],
+    ),
+  'reachCheckpoint' : IDL.Func(
+      [IDL.Tuple(IDL.Float64, IDL.Float64, IDL.Float64), IDL.Nat],
       [],
       [],
     ),
-  'addEwasteItem' : IDL.Func([IDL.Text, IDL.Text, IDL.Text, IDL.Text], [], []),
-  'getAllDisposalCenters' : IDL.Func([], [IDL.Vec(DisposalCenter)], ['query']),
-  'getUserEwasteItems' : IDL.Func([], [IDL.Vec(EwasteItem)], ['query']),
-  'getUserImpactStats' : IDL.Func([], [UserImpactStats], ['query']),
 });
 
 export const idlInitArgs = [];
 
 export const idlFactory = ({ IDL }) => {
-  const DisposalCenter = IDL.Record({
-    'name' : IDL.Text,
-    'acceptedItems' : IDL.Vec(IDL.Text),
-    'address' : IDL.Text,
-    'contactDetails' : IDL.Text,
+  const Checkpoint = IDL.Record({
+    'position' : IDL.Tuple(IDL.Float64, IDL.Float64, IDL.Float64),
+    'courseId' : IDL.Nat,
   });
   const Time = IDL.Int;
-  const EwasteItem = IDL.Record({
-    'method' : IDL.Text,
+  const LeaderboardEntry = IDL.Record({
+    'time' : Time,
     'user' : IDL.Principal,
-    'itemType' : IDL.Text,
-    'brand' : IDL.Text,
-    'disposalDate' : Time,
-    'condition' : IDL.Text,
-  });
-  const UserImpactStats = IDL.Record({
-    'totalItemsDisposed' : IDL.Nat,
-    'disposalActivityOverTime' : IDL.Vec(IDL.Tuple(IDL.Text, Time)),
-    'estimatedEnvironmentalImpact' : IDL.Nat,
   });
   
   return IDL.Service({
-    'addDisposalCenter' : IDL.Func(
-        [IDL.Text, IDL.Text, IDL.Vec(IDL.Text), IDL.Text],
-        [],
-        [],
-      ),
-    'addEwasteItem' : IDL.Func(
-        [IDL.Text, IDL.Text, IDL.Text, IDL.Text],
-        [],
-        [],
-      ),
-    'getAllDisposalCenters' : IDL.Func(
-        [],
-        [IDL.Vec(DisposalCenter)],
+    'completeCourse' : IDL.Func([IDL.Nat], [], []),
+    'getCheckpoint' : IDL.Func([], [IDL.Opt(Checkpoint)], ['query']),
+    'getLeaderboard' : IDL.Func(
+        [IDL.Nat],
+        [IDL.Vec(LeaderboardEntry)],
         ['query'],
       ),
-    'getUserEwasteItems' : IDL.Func([], [IDL.Vec(EwasteItem)], ['query']),
-    'getUserImpactStats' : IDL.Func([], [UserImpactStats], ['query']),
+    'reachCheckpoint' : IDL.Func(
+        [IDL.Tuple(IDL.Float64, IDL.Float64, IDL.Float64), IDL.Nat],
+        [],
+        [],
+      ),
   });
 };
 
