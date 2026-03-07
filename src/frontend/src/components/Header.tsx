@@ -1,8 +1,8 @@
-import { useNavigate } from '@tanstack/react-router';
-import { useInternetIdentity } from '../hooks/useInternetIdentity';
-import { Button } from '@/components/ui/button';
-import { Gamepad2, Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { Button } from "@/components/ui/button";
+import { useNavigate } from "@tanstack/react-router";
+import { Gamepad2, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { useInternetIdentity } from "../hooks/useInternetIdentity";
 
 export default function Header() {
   const navigate = useNavigate();
@@ -16,12 +16,12 @@ export default function Header() {
 
   const handleLogout = () => {
     clear();
-    navigate({ to: '/' });
+    navigate({ to: "/" });
   };
 
   const navItems = [
-    { label: 'Play', path: '/' },
-    { label: 'Leaderboard', path: '/leaderboard' },
+    { label: "Play", path: "/" },
+    { label: "Leaderboard", path: "/leaderboard" },
   ];
 
   return (
@@ -29,7 +29,8 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           <button
-            onClick={() => navigate({ to: '/' })}
+            type="button"
+            onClick={() => navigate({ to: "/" })}
             className="flex items-center gap-2 font-bold text-xl text-primary hover:opacity-80 transition-opacity"
           >
             <Gamepad2 className="h-6 w-6" />
@@ -40,6 +41,7 @@ export default function Header() {
           <nav className="hidden md:flex items-center gap-6">
             {navItems.map((item) => (
               <button
+                type="button"
                 key={item.path}
                 onClick={() => navigate({ to: item.path })}
                 className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors"
@@ -66,16 +68,21 @@ export default function Header() {
                 size="sm"
                 className="hidden md:inline-flex"
               >
-                {isLoggingIn ? 'Connecting...' : 'Login'}
+                {isLoggingIn ? "Connecting..." : "Login"}
               </Button>
             )}
 
             {/* Mobile Menu Button */}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden p-2 text-foreground"
             >
-              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {mobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
             </button>
           </div>
         </div>
@@ -86,6 +93,7 @@ export default function Header() {
             <nav className="flex flex-col gap-4">
               {navItems.map((item) => (
                 <button
+                  type="button"
                   key={item.path}
                   onClick={() => {
                     navigate({ to: item.path });
@@ -118,7 +126,7 @@ export default function Header() {
                   size="sm"
                   className="w-full"
                 >
-                  {isLoggingIn ? 'Connecting...' : 'Login'}
+                  {isLoggingIn ? "Connecting..." : "Login"}
                 </Button>
               )}
             </nav>

@@ -1,10 +1,10 @@
-import { useRef, useEffect, useState } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
-import { useSphere } from '@react-three/cannon';
-import { Vector3 } from 'three';
-import * as THREE from 'three';
-import { useKeyboardControls } from '../../hooks/useKeyboardControls';
-import { useCheckpointQuery } from '../../hooks/useQueries';
+import { useSphere } from "@react-three/cannon";
+import { useFrame, useThree } from "@react-three/fiber";
+import { useEffect, useRef, useState } from "react";
+import { Vector3 } from "three";
+import * as THREE from "three";
+import { useKeyboardControls } from "../../hooks/useKeyboardControls";
+import { useCheckpointQuery } from "../../hooks/useQueries";
 
 interface PlayerProps {
   checkpointPosition: [number, number, number];
@@ -29,13 +29,12 @@ export default function Player({
   const startTimeRef = useRef<number>(0);
   const { data: savedCheckpoint } = useCheckpointQuery();
 
-  const initialPosition: [number, number, number] = isAuthenticated && savedCheckpoint
-    ? savedCheckpoint.position
-    : [0, 2, 0];
+  const initialPosition: [number, number, number] =
+    isAuthenticated && savedCheckpoint ? savedCheckpoint.position : [0, 2, 0];
 
   const [ref, api] = useSphere(() => ({
     mass: 1,
-    type: 'Dynamic',
+    type: "Dynamic",
     position: initialPosition,
     args: [0.5],
     fixedRotation: true,
@@ -45,8 +44,12 @@ export default function Player({
   const position = useRef(initialPosition);
 
   useEffect(() => {
-    const unsubscribeVel = api.velocity.subscribe((v) => (velocity.current = v));
-    const unsubscribePos = api.position.subscribe((p) => (position.current = p as [number, number, number]));
+    const unsubscribeVel = api.velocity.subscribe((v) => {
+      velocity.current = v;
+    });
+    const unsubscribePos = api.position.subscribe((p) => {
+      position.current = p as [number, number, number];
+    });
     return () => {
       unsubscribeVel();
       unsubscribePos();
@@ -61,7 +64,11 @@ export default function Player({
 
     // Movement
     const direction = new Vector3();
-    const frontVector = new Vector3(0, 0, (backward ? 1 : 0) - (forward ? 1 : 0));
+    const frontVector = new Vector3(
+      0,
+      0,
+      (backward ? 1 : 0) - (forward ? 1 : 0),
+    );
     const sideVector = new Vector3((left ? 1 : 0) - (right ? 1 : 0), 0, 0);
 
     direction

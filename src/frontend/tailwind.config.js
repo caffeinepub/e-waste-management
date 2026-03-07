@@ -16,8 +16,9 @@ export default {
         },
         extend: {
             fontFamily: {
-                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-                display: ['Orbitron', 'Inter', 'system-ui', 'sans-serif'],
+                sans: ['"Cabinet Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+                mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
+                display: ['"Cabinet Grotesk"', 'system-ui', 'sans-serif'],
             },
             colors: {
                 border: 'oklch(var(--border))',
@@ -77,30 +78,35 @@ export default {
                 sm: 'calc(var(--radius) - 4px)'
             },
             boxShadow: {
-                'glow': '0 0 20px rgba(59, 130, 246, 0.5)',
-                'glow-lg': '0 0 40px rgba(59, 130, 246, 0.6)',
+                'neon-cyan': '0 0 20px rgba(0,212,255,0.5), 0 0 60px rgba(0,212,255,0.2)',
+                'neon-magenta': '0 0 20px rgba(255,0,255,0.5), 0 0 60px rgba(255,0,255,0.2)',
+                'neon-orange': '0 0 20px rgba(255,140,0,0.5)',
+                'glow': '0 0 20px rgba(0,212,255,0.4)',
+                'glow-lg': '0 0 40px rgba(0,212,255,0.5)',
             },
             keyframes: {
                 'accordion-down': {
-                    from: {
-                        height: '0'
-                    },
-                    to: {
-                        height: 'var(--radix-accordion-content-height)'
-                    }
+                    from: { height: '0' },
+                    to: { height: 'var(--radix-accordion-content-height)' }
                 },
                 'accordion-up': {
-                    from: {
-                        height: 'var(--radix-accordion-content-height)'
-                    },
-                    to: {
-                        height: '0'
-                    }
+                    from: { height: 'var(--radix-accordion-content-height)' },
+                    to: { height: '0' }
+                },
+                'pulse-neon': {
+                    '0%, 100%': { opacity: '1' },
+                    '50%': { opacity: '0.4' },
+                },
+                'slide-up': {
+                    from: { transform: 'translateY(20px)', opacity: '0' },
+                    to: { transform: 'translateY(0)', opacity: '1' },
                 }
             },
             animation: {
                 'accordion-down': 'accordion-down 0.2s ease-out',
-                'accordion-up': 'accordion-up 0.2s ease-out'
+                'accordion-up': 'accordion-up 0.2s ease-out',
+                'pulse-neon': 'pulse-neon 2s ease-in-out infinite',
+                'slide-up': 'slide-up 0.3s ease-out',
             }
         }
     },

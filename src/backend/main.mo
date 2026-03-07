@@ -2,12 +2,12 @@ import Map "mo:core/Map";
 import Nat "mo:core/Nat";
 import Time "mo:core/Time";
 import Principal "mo:core/Principal";
-import Migration "migration";
+
 import Array "mo:core/Array";
 import Order "mo:core/Order";
 import Int "mo:core/Int";
 
-(with migration = Migration.run)
+
 actor {
   type Checkpoint = {
     position : (Float, Float, Float);

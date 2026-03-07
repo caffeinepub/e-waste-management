@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState } from "react";
 
 export function useKeyboardControls() {
   const [keys, setKeys] = useState({
@@ -12,23 +12,23 @@ export function useKeyboardControls() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       switch (e.code) {
-        case 'KeyW':
-        case 'ArrowUp':
+        case "KeyW":
+        case "ArrowUp":
           setKeys((prev) => ({ ...prev, forward: true }));
           break;
-        case 'KeyS':
-        case 'ArrowDown':
+        case "KeyS":
+        case "ArrowDown":
           setKeys((prev) => ({ ...prev, backward: true }));
           break;
-        case 'KeyA':
-        case 'ArrowLeft':
+        case "KeyA":
+        case "ArrowLeft":
           setKeys((prev) => ({ ...prev, left: true }));
           break;
-        case 'KeyD':
-        case 'ArrowRight':
+        case "KeyD":
+        case "ArrowRight":
           setKeys((prev) => ({ ...prev, right: true }));
           break;
-        case 'Space':
+        case "Space":
           setKeys((prev) => ({ ...prev, jump: true }));
           break;
       }
@@ -36,34 +36,34 @@ export function useKeyboardControls() {
 
     const handleKeyUp = (e: KeyboardEvent) => {
       switch (e.code) {
-        case 'KeyW':
-        case 'ArrowUp':
+        case "KeyW":
+        case "ArrowUp":
           setKeys((prev) => ({ ...prev, forward: false }));
           break;
-        case 'KeyS':
-        case 'ArrowDown':
+        case "KeyS":
+        case "ArrowDown":
           setKeys((prev) => ({ ...prev, backward: false }));
           break;
-        case 'KeyA':
-        case 'ArrowLeft':
+        case "KeyA":
+        case "ArrowLeft":
           setKeys((prev) => ({ ...prev, left: false }));
           break;
-        case 'KeyD':
-        case 'ArrowRight':
+        case "KeyD":
+        case "ArrowRight":
           setKeys((prev) => ({ ...prev, right: false }));
           break;
-        case 'Space':
+        case "Space":
           setKeys((prev) => ({ ...prev, jump: false }));
           break;
       }
     };
 
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
     };
   }, []);
 

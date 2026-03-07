@@ -1,10 +1,10 @@
-import { useRef, useState } from 'react';
-import { useFrame } from '@react-three/fiber';
-import { useBox } from '@react-three/cannon';
-import { useTexture } from '@react-three/drei';
-import * as THREE from 'three';
-import { useReachCheckpointMutation } from '../../hooks/useQueries';
-import { CHECKPOINT_TEXTURE } from '../../utils/blockTextures';
+import { useBox } from "@react-three/cannon";
+import { useTexture } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
+import { useRef, useState } from "react";
+import type * as THREE from "three";
+import { useReachCheckpointMutation } from "../../hooks/useQueries";
+import { CHECKPOINT_TEXTURE } from "../../utils/blockTextures";
 
 interface CheckpointProps {
   position: [number, number, number];
@@ -13,9 +13,14 @@ interface CheckpointProps {
   isAuthenticated: boolean;
 }
 
-export default function Checkpoint({ position, courseId, onReached, isAuthenticated }: CheckpointProps) {
-  const [ref] = useBox(() => ({
-    type: 'Static',
+export default function Checkpoint({
+  position,
+  courseId,
+  onReached,
+  isAuthenticated,
+}: CheckpointProps) {
+  const [_ref] = useBox(() => ({
+    type: "Static",
     position,
     args: [2, 3, 2],
     isTrigger: true,
@@ -49,7 +54,7 @@ export default function Checkpoint({ position, courseId, onReached, isAuthentica
       <boxGeometry args={[2, 3, 2]} />
       <meshStandardMaterial
         map={texture}
-        emissive={activated ? '#00ff00' : '#ffff00'}
+        emissive={activated ? "#00ff00" : "#ffff00"}
         emissiveIntensity={0.5}
         transparent
         opacity={0.8}

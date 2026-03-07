@@ -1,17 +1,19 @@
-import { Canvas } from '@react-three/fiber';
-import { Sky, PointerLockControls } from '@react-three/drei';
-import { Physics } from '@react-three/cannon';
-import { Suspense, useState, useRef } from 'react';
-import Player from './Player';
-import ParkourCourse from './ParkourCourse';
-import HUD from './HUD';
-import CourseCompleteModal from './CourseCompleteModal';
-import AuthPrompt from './AuthPrompt';
-import { useInternetIdentity } from '../../hooks/useInternetIdentity';
-import { Loader2 } from 'lucide-react';
+import { Physics } from "@react-three/cannon";
+import { PointerLockControls, Sky } from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
+import { Loader2 } from "lucide-react";
+import { Suspense, useRef, useState } from "react";
+import { useInternetIdentity } from "../../hooks/useInternetIdentity";
+import AuthPrompt from "./AuthPrompt";
+import CourseCompleteModal from "./CourseCompleteModal";
+import HUD from "./HUD";
+import ParkourCourse from "./ParkourCourse";
+import Player from "./Player";
 
 export default function GameCanvas() {
-  const [checkpointPosition, setCheckpointPosition] = useState<[number, number, number]>([0, 1, 0]);
+  const [checkpointPosition, setCheckpointPosition] = useState<
+    [number, number, number]
+  >([0, 1, 0]);
   const [timerRunning, setTimerRunning] = useState(false);
   const [startTime, setStartTime] = useState<number>(0);
   const [elapsedTime, setElapsedTime] = useState<number>(0);

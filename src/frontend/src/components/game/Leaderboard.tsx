@@ -1,6 +1,6 @@
-import { useLeaderboardQuery } from '../../hooks/useQueries';
-import { Trophy, Medal, Award } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { Skeleton } from "@/components/ui/skeleton";
+import { Award, Medal, Trophy } from "lucide-react";
+import { useLeaderboardQuery } from "../../hooks/useQueries";
 
 interface LeaderboardProps {
   courseId: bigint;
@@ -14,7 +14,7 @@ export default function Leaderboard({ courseId }: LeaderboardProps) {
     const minutes = Math.floor(ms / 60000);
     const seconds = Math.floor((ms % 60000) / 1000);
     const milliseconds = Math.floor(ms % 1000);
-    return `${minutes}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(3, '0')}`;
+    return `${minutes}:${seconds.toString().padStart(2, "0")}.${milliseconds.toString().padStart(3, "0")}`;
   };
 
   const getRankIcon = (rank: number) => {
@@ -33,8 +33,8 @@ export default function Leaderboard({ courseId }: LeaderboardProps) {
   if (isLoading) {
     return (
       <div className="space-y-2">
-        {[...Array(5)].map((_, i) => (
-          <Skeleton key={i} className="h-12 w-full" />
+        {["sk1", "sk2", "sk3", "sk4", "sk5"].map((k) => (
+          <Skeleton key={k} className="h-12 w-full" />
         ))}
       </div>
     );
@@ -52,16 +52,20 @@ export default function Leaderboard({ courseId }: LeaderboardProps) {
     <div className="space-y-2">
       {entries.map((entry, index) => (
         <div
-          key={index}
+          key={`${entry.user.toString()}-${index}`}
           className="flex items-center justify-between p-3 bg-muted/50 rounded-lg hover:bg-muted transition-colors"
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 flex justify-center">{getRankIcon(index + 1)}</div>
+            <div className="w-8 flex justify-center">
+              {getRankIcon(index + 1)}
+            </div>
             <span className="font-mono text-sm text-muted-foreground">
               {entry.user.toString().slice(0, 8)}...
             </span>
           </div>
-          <span className="font-bold text-lg tabular-nums">{formatTime(entry.time)}</span>
+          <span className="font-bold text-lg tabular-nums">
+            {formatTime(entry.time)}
+          </span>
         </div>
       ))}
     </div>

@@ -1,5 +1,4 @@
-import { useEffect } from 'react';
-import { useNavigate } from '@tanstack/react-router';
+import { Button } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -7,11 +6,12 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { Trophy } from 'lucide-react';
-import { useCompletCourseMutation } from '../../hooks/useQueries';
-import Leaderboard from './Leaderboard';
+} from "@/components/ui/dialog";
+import { useNavigate } from "@tanstack/react-router";
+import { Trophy } from "lucide-react";
+import { useEffect } from "react";
+import { useCompletCourseMutation } from "../../hooks/useQueries";
+import Leaderboard from "./Leaderboard";
 
 interface CourseCompleteModalProps {
   finalTime: number;
@@ -29,6 +29,7 @@ export default function CourseCompleteModal({
   const navigate = useNavigate();
   const completCourseMutation = useCompletCourseMutation();
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: completCourseMutation is stable
   useEffect(() => {
     if (isAuthenticated) {
       completCourseMutation.mutate(courseId);
@@ -39,7 +40,7 @@ export default function CourseCompleteModal({
     const minutes = Math.floor(ms / 60000);
     const seconds = Math.floor((ms % 60000) / 1000);
     const milliseconds = Math.floor(ms % 1000);
-    return `${minutes}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(3, '0')}`;
+    return `${minutes}:${seconds.toString().padStart(2, "0")}.${milliseconds.toString().padStart(3, "0")}`;
   };
 
   return (
@@ -52,15 +53,17 @@ export default function CourseCompleteModal({
           </div>
           <DialogDescription>
             {isAuthenticated
-              ? 'Your time has been recorded on the leaderboard.'
-              : 'Login to save your time to the leaderboard!'}
+              ? "Your time has been recorded on the leaderboard."
+              : "Login to save your time to the leaderboard!"}
           </DialogDescription>
         </DialogHeader>
 
         <div className="my-6">
           <div className="text-center mb-6">
             <p className="text-sm text-muted-foreground mb-2">Your Time</p>
-            <p className="text-5xl font-bold text-primary">{formatTime(finalTime)}</p>
+            <p className="text-5xl font-bold text-primary">
+              {formatTime(finalTime)}
+            </p>
           </div>
 
           <div className="mt-8">
@@ -73,7 +76,11 @@ export default function CourseCompleteModal({
           <Button onClick={onRetry} variant="default" size="lg">
             Try Again
           </Button>
-          <Button onClick={() => navigate({ to: '/leaderboard' })} variant="outline" size="lg">
+          <Button
+            onClick={() => navigate({ to: "/leaderboard" })}
+            variant="outline"
+            size="lg"
+          >
             View All Leaderboards
           </Button>
         </DialogFooter>

@@ -1,7 +1,13 @@
-import { useLeaderboardQuery } from '../hooks/useQueries';
-import Leaderboard from '../components/game/Leaderboard';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Trophy } from 'lucide-react';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Trophy } from "lucide-react";
+import Leaderboard from "../components/game/Leaderboard";
+import { useLeaderboardQuery } from "../hooks/useQueries";
 
 export default function LeaderboardPage() {
   return (
@@ -16,7 +22,8 @@ export default function LeaderboardPage() {
           <CardHeader>
             <CardTitle>Course 1: The Gauntlet</CardTitle>
             <CardDescription>
-              Test your parkour skills across challenging platforms and obstacles
+              Test your parkour skills across challenging platforms and
+              obstacles
             </CardDescription>
           </CardHeader>
           <CardContent>

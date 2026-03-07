@@ -1,17 +1,21 @@
-import { useBox } from '@react-three/cannon';
-import { useTexture } from '@react-three/drei';
-import * as THREE from 'three';
-import { getTextureForBlockType } from '../../utils/blockTextures';
+import { useBox } from "@react-three/cannon";
+import { useTexture } from "@react-three/drei";
+import * as THREE from "three";
+import { getTextureForBlockType } from "../../utils/blockTextures";
 
 interface BlockProps {
   position: [number, number, number];
-  blockType: 'grass' | 'stone' | 'wood';
+  blockType: "grass" | "stone" | "wood";
   size?: [number, number, number];
 }
 
-export default function Block({ position, blockType, size = [1, 1, 1] }: BlockProps) {
+export default function Block({
+  position,
+  blockType,
+  size = [1, 1, 1],
+}: BlockProps) {
   const [ref] = useBox(() => ({
-    type: 'Static',
+    type: "Static",
     position,
     args: size,
   }));
