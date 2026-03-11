@@ -9,8 +9,8 @@ import type {
   VehicleType,
 } from "./types";
 
-const PLAYER_WIDTH = 30;
-const PLAYER_HEIGHT = 60;
+const PLAYER_WIDTH = 46;
+const PLAYER_HEIGHT = 88;
 const BASE_ROAD_SCROLL = 4;
 const INVINCIBILITY_FRAMES = 120;
 

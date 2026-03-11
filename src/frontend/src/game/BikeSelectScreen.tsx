@@ -39,6 +39,10 @@ const ocidList = [
   "bike_select.item.4",
   "bike_select.item.5",
   "bike_select.item.6",
+  "bike_select.item.7",
+  "bike_select.item.8",
+  "bike_select.item.9",
+  "bike_select.item.10",
 ];
 
 export default function BikeSelectScreen({

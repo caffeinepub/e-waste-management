@@ -37,6 +37,18 @@ export const BIKES: BikeDefinition[] = [
     description: "Heavy-set but powerful. Built for long hauls on the highway.",
   },
   {
+    id: "drift_king",
+    name: "Drift King",
+    speed: 6,
+    accel: 6,
+    handling: 9,
+    unlockScore: 15000,
+    color: "#e91e63",
+    accentColor: "#ad1457",
+    description:
+      "Built for tight weaves. Supreme handling lets you slip through any gap.",
+  },
+  {
     id: "superbike",
     name: "Superbike",
     speed: 9,
@@ -60,12 +72,48 @@ export const BIKES: BikeDefinition[] = [
       "Brute force on two wheels. Raw power, slightly unpredictable.",
   },
   {
+    id: "neon_wolf",
+    name: "Neon Wolf",
+    speed: 8,
+    accel: 8,
+    handling: 7,
+    unlockScore: 60000,
+    color: "#00e676",
+    accentColor: "#00b248",
+    description:
+      "Glows in the dark. Lightning-fast acceleration with neon flair.",
+  },
+  {
+    id: "thunder_x",
+    name: "Thunder X",
+    speed: 9,
+    accel: 7,
+    handling: 8,
+    unlockScore: 75000,
+    color: "#ffeb3b",
+    accentColor: "#f9a825",
+    description:
+      "Storm-inspired frame with electric reflexes and peak top speed.",
+  },
+  {
+    id: "shadow_blade",
+    name: "Shadow Blade",
+    speed: 10,
+    accel: 8,
+    handling: 7,
+    unlockScore: 90000,
+    color: "#546e7a",
+    accentColor: "#263238",
+    description:
+      "Dark, silent, deadly. Near-max speed wrapped in stealth design.",
+  },
+  {
     id: "ghost_racer",
     name: "Ghost Racer",
     speed: 10,
     accel: 9,
     handling: 8,
-    unlockScore: 100000,
+    unlockScore: 120000,
     color: "#00d4ff",
     accentColor: "#0099cc",
     description:

@@ -4,107 +4,117 @@
 
 /* ── Font Face Declarations ─────────────────────────────────────────── */
 @font-face {
-  font-family: "Cabinet Grotesk";
-  src: url("/assets/fonts/CabinetGrotesk-Variable.woff2") format("woff2");
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces-Variable.woff2") format("woff2");
   font-weight: 100 900;
+  font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Geist Mono";
-  src: url("/assets/fonts/GeistMono-Variable.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
   font-display: swap;
 }
 
 @layer base {
   :root {
-    --radius: 0.75rem;
+    --radius: 0.25rem;
 
-    /* ── Racing Moto+ Dark Neon Palette ── */
-    --background: 0.08 0.01 295; /* near-black with purple tint */
-    --foreground: 0.95 0.01 240; /* near-white */
+    /* ── Noir Brewing House — Dark Amber Palette ── */
+    --background: 0.08 0.005 60; /* near-black with warm tint */
+    --foreground: 0.93 0.02 75; /* warm off-white */
 
-    --card: 0.12 0.02 295;
-    --card-foreground: 0.95 0.01 240;
+    --card: 0.11 0.008 60;
+    --card-foreground: 0.93 0.02 75;
 
-    --popover: 0.1 0.02 295;
-    --popover-foreground: 0.95 0.01 240;
+    --popover: 0.1 0.008 60;
+    --popover-foreground: 0.93 0.02 75;
 
-    /* Cyan primary */
-    --primary: 0.75 0.18 210;
-    --primary-foreground: 0.05 0.01 295;
+    /* Amber gold primary */
+    --primary: 0.72 0.14 72;
+    --primary-foreground: 0.06 0.005 60;
 
-    /* Neon magenta secondary */
-    --secondary: 0.55 0.22 330;
-    --secondary-foreground: 0.95 0.01 240;
+    /* Deep warm secondary */
+    --secondary: 0.16 0.012 60;
+    --secondary-foreground: 0.93 0.02 75;
 
-    --muted: 0.18 0.02 295;
-    --muted-foreground: 0.55 0.02 240;
+    --muted: 0.14 0.01 60;
+    --muted-foreground: 0.52 0.015 70;
 
-    /* Orange accent */
-    --accent: 0.7 0.2 40;
-    --accent-foreground: 0.05 0.01 295;
+    /* Gold accent */
+    --accent: 0.68 0.16 72;
+    --accent-foreground: 0.06 0.005 60;
 
     --destructive: 0.55 0.22 25;
-    --destructive-foreground: 0.95 0.01 240;
+    --destructive-foreground: 0.95 0.01 75;
 
-    --border: 0.22 0.03 295;
-    --input: 0.18 0.02 295;
-    --ring: 0.75 0.18 210;
+    --border: 0.2 0.015 65;
+    --input: 0.15 0.01 60;
+    --ring: 0.72 0.14 72;
 
-    --chart-1: 0.75 0.18 210;
-    --chart-2: 0.6 0.24 330;
-    --chart-3: 0.72 0.2 40;
-    --chart-4: 0.65 0.22 140;
-    --chart-5: 0.7 0.18 295;
+    --chart-1: 0.72 0.14 72;
+    --chart-2: 0.6 0.1 55;
+    --chart-3: 0.5 0.08 40;
+    --chart-4: 0.8 0.12 80;
+    --chart-5: 0.35 0.06 60;
 
-    --sidebar: 0.1 0.02 295;
-    --sidebar-foreground: 0.95 0.01 240;
-    --sidebar-primary: 0.75 0.18 210;
-    --sidebar-primary-foreground: 0.05 0.01 295;
-    --sidebar-accent: 0.18 0.02 295;
-    --sidebar-accent-foreground: 0.95 0.01 240;
-    --sidebar-border: 0.22 0.03 295;
-    --sidebar-ring: 0.75 0.18 210;
+    --sidebar: 0.09 0.007 60;
+    --sidebar-foreground: 0.93 0.02 75;
+    --sidebar-primary: 0.72 0.14 72;
+    --sidebar-primary-foreground: 0.06 0.005 60;
+    --sidebar-accent: 0.14 0.01 60;
+    --sidebar-accent-foreground: 0.93 0.02 75;
+    --sidebar-border: 0.2 0.015 65;
+    --sidebar-ring: 0.72 0.14 72;
+
+    /* Noir-specific custom properties */
+    --gold: oklch(0.72 0.14 72);
+    --gold-dim: oklch(0.55 0.1 72);
+    --gold-bright: oklch(0.82 0.16 75);
+    --noir-bg: oklch(0.08 0.005 60);
+    --noir-surface: oklch(0.11 0.008 60);
+    --noir-surface-2: oklch(0.14 0.01 60);
+    --noir-text: oklch(0.93 0.02 75);
+    --noir-text-muted: oklch(0.52 0.015 70);
   }
 
-  /* Dark mode — game is always dark */
   .dark {
-    --background: 0.06 0.015 295;
-    --foreground: 0.96 0.01 240;
-    --card: 0.1 0.025 295;
-    --card-foreground: 0.96 0.01 240;
-    --popover: 0.08 0.02 295;
-    --popover-foreground: 0.96 0.01 240;
-    --primary: 0.78 0.2 210;
-    --primary-foreground: 0.05 0.01 295;
-    --secondary: 0.6 0.25 330;
-    --secondary-foreground: 0.96 0.01 240;
-    --muted: 0.16 0.025 295;
-    --muted-foreground: 0.58 0.02 240;
-    --accent: 0.72 0.22 40;
-    --accent-foreground: 0.05 0.01 295;
-    --destructive: 0.58 0.24 25;
-    --destructive-foreground: 0.96 0.01 240;
-    --border: 0.2 0.03 295;
-    --input: 0.16 0.025 295;
-    --ring: 0.78 0.2 210;
+    --background: 0.06 0.005 60;
+    --foreground: 0.93 0.02 75;
+    --card: 0.09 0.008 60;
+    --card-foreground: 0.93 0.02 75;
+    --popover: 0.08 0.007 60;
+    --popover-foreground: 0.93 0.02 75;
+    --primary: 0.75 0.15 72;
+    --primary-foreground: 0.06 0.005 60;
+    --secondary: 0.14 0.012 60;
+    --secondary-foreground: 0.93 0.02 75;
+    --muted: 0.12 0.01 60;
+    --muted-foreground: 0.52 0.015 70;
+    --accent: 0.7 0.17 72;
+    --accent-foreground: 0.06 0.005 60;
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.95 0.01 75;
+    --border: 0.18 0.015 65;
+    --input: 0.14 0.01 60;
+    --ring: 0.75 0.15 72;
 
-    --chart-1: 0.78 0.2 210;
-    --chart-2: 0.65 0.26 330;
-    --chart-3: 0.74 0.22 40;
-    --chart-4: 0.68 0.24 140;
-    --chart-5: 0.72 0.2 295;
+    --chart-1: 0.75 0.15 72;
+    --chart-2: 0.62 0.11 55;
+    --chart-3: 0.52 0.09 40;
+    --chart-4: 0.82 0.13 80;
+    --chart-5: 0.37 0.07 60;
 
-    --sidebar: 0.08 0.02 295;
-    --sidebar-foreground: 0.96 0.01 240;
-    --sidebar-primary: 0.78 0.2 210;
-    --sidebar-primary-foreground: 0.05 0.01 295;
-    --sidebar-accent: 0.16 0.025 295;
-    --sidebar-accent-foreground: 0.96 0.01 240;
-    --sidebar-border: 0.2 0.03 295;
-    --sidebar-ring: 0.78 0.2 210;
+    --sidebar: 0.07 0.007 60;
+    --sidebar-foreground: 0.93 0.02 75;
+    --sidebar-primary: 0.75 0.15 72;
+    --sidebar-primary-foreground: 0.06 0.005 60;
+    --sidebar-accent: 0.12 0.01 60;
+    --sidebar-accent-foreground: 0.93 0.02 75;
+    --sidebar-border: 0.18 0.015 65;
+    --sidebar-ring: 0.75 0.15 72;
   }
 
   * {
@@ -114,16 +124,108 @@
   html,
   body {
     @apply bg-background text-foreground;
-    font-family: "Cabinet Grotesk", system-ui, sans-serif;
+    font-family: "General Sans", system-ui, sans-serif;
     font-feature-settings: "rlig" 1, "calt" 1;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    overscroll-behavior: none;
-    touch-action: none;
-    height: 100%;
+    overscroll-behavior-x: none;
+    color-scheme: dark;
   }
 
   #root {
-    height: 100%;
+    min-height: 100vh;
+  }
+}
+
+/* ── Noir Custom Utilities ──────────────────────────────────────────── */
+@layer utilities {
+  /* Grain texture overlay */
+  .grain-overlay {
+    position: relative;
+  }
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.045;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Gold divider line */
+  .gold-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      oklch(0.72 0.14 72 / 0.2) 20%,
+      oklch(0.72 0.14 72 / 0.7) 50%,
+      oklch(0.72 0.14 72 / 0.2) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Gold text glow */
+  .gold-glow {
+    text-shadow: 0 0 30px oklch(0.72 0.14 72 / 0.4), 0 0 60px
+      oklch(0.72 0.14 72 / 0.15);
+  }
+
+  /* Elegant serif heading */
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    font-optical-sizing: auto;
+  }
+
+  /* Gold button glow */
+  .btn-gold-glow:hover {
+    box-shadow: 0 0 20px oklch(0.72 0.14 72 / 0.45), 0 0 40px
+      oklch(0.72 0.14 72 / 0.2);
+  }
+
+  /* Dark atmospheric gradient for cards */
+  .card-noir {
+    background: linear-gradient(
+      135deg,
+      oklch(0.11 0.01 60) 0%,
+      oklch(0.09 0.007 60) 100%
+    );
+    border: 1px solid oklch(0.22 0.02 65 / 0.5);
+  }
+
+  /* Section dark bg */
+  .section-dark {
+    background-color: oklch(0.06 0.005 60);
+  }
+
+  /* Section slightly lighter */
+  .section-mid {
+    background-color: oklch(0.09 0.007 60);
+  }
+
+  /* Smooth scroll behavior */
+  .smooth-scroll {
+    scroll-behavior: smooth;
+  }
+
+  /* Nav blur background */
+  .nav-blur {
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: oklch(0.06 0.005 60 / 0.9);
+  }
+
+  /* Text gradient gold */
+  .text-gold-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(0.82 0.16 75) 0%,
+      oklch(0.72 0.14 72) 50%,
+      oklch(0.62 0.11 65) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 }

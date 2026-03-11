@@ -16,9 +16,9 @@ export default {
         },
         extend: {
             fontFamily: {
-                sans: ['"Cabinet Grotesk"', 'system-ui', '-apple-system', 'sans-serif'],
+                sans: ['"General Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+                display: ['"Fraunces"', 'Georgia', 'serif'],
                 mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
-                display: ['"Cabinet Grotesk"', 'system-ui', 'sans-serif'],
             },
             colors: {
                 border: 'oklch(var(--border))',
@@ -70,6 +70,19 @@ export default {
                     'accent-foreground': 'oklch(var(--sidebar-accent-foreground))',
                     border: 'oklch(var(--sidebar-border))',
                     ring: 'oklch(var(--sidebar-ring))'
+                },
+                // Noir custom palette
+                gold: {
+                    DEFAULT: 'oklch(0.72 0.14 72)',
+                    dim: 'oklch(0.55 0.10 72)',
+                    bright: 'oklch(0.82 0.16 75)',
+                    muted: 'oklch(0.45 0.08 68)',
+                },
+                noir: {
+                    DEFAULT: 'oklch(0.08 0.005 60)',
+                    surface: 'oklch(0.11 0.008 60)',
+                    surface2: 'oklch(0.14 0.01 60)',
+                    border: 'oklch(0.20 0.015 65)',
                 }
             },
             borderRadius: {
@@ -78,11 +91,10 @@ export default {
                 sm: 'calc(var(--radius) - 4px)'
             },
             boxShadow: {
-                'neon-cyan': '0 0 20px rgba(0,212,255,0.5), 0 0 60px rgba(0,212,255,0.2)',
-                'neon-magenta': '0 0 20px rgba(255,0,255,0.5), 0 0 60px rgba(255,0,255,0.2)',
-                'neon-orange': '0 0 20px rgba(255,140,0,0.5)',
-                'glow': '0 0 20px rgba(0,212,255,0.4)',
-                'glow-lg': '0 0 40px rgba(0,212,255,0.5)',
+                'gold': '0 0 20px oklch(0.72 0.14 72 / 0.4), 0 0 50px oklch(0.72 0.14 72 / 0.15)',
+                'gold-sm': '0 0 12px oklch(0.72 0.14 72 / 0.3)',
+                'noir-card': '0 4px 24px oklch(0 0 0 / 0.5), 0 1px 3px oklch(0 0 0 / 0.3)',
+                'noir-deep': '0 8px 48px oklch(0 0 0 / 0.7)',
             },
             keyframes: {
                 'accordion-down': {
@@ -93,20 +105,30 @@ export default {
                     from: { height: 'var(--radix-accordion-content-height)' },
                     to: { height: '0' }
                 },
-                'pulse-neon': {
-                    '0%, 100%': { opacity: '1' },
-                    '50%': { opacity: '0.4' },
+                'fade-up': {
+                    from: { opacity: '0', transform: 'translateY(24px)' },
+                    to: { opacity: '1', transform: 'translateY(0)' }
                 },
-                'slide-up': {
-                    from: { transform: 'translateY(20px)', opacity: '0' },
-                    to: { transform: 'translateY(0)', opacity: '1' },
+                'fade-in': {
+                    from: { opacity: '0' },
+                    to: { opacity: '1' }
+                },
+                'shimmer': {
+                    '0%': { backgroundPosition: '-200% 0' },
+                    '100%': { backgroundPosition: '200% 0' }
+                },
+                'float': {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-8px)' }
                 }
             },
             animation: {
                 'accordion-down': 'accordion-down 0.2s ease-out',
                 'accordion-up': 'accordion-up 0.2s ease-out',
-                'pulse-neon': 'pulse-neon 2s ease-in-out infinite',
-                'slide-up': 'slide-up 0.3s ease-out',
+                'fade-up': 'fade-up 0.6s ease-out both',
+                'fade-in': 'fade-in 0.5s ease-out both',
+                'shimmer': 'shimmer 3s infinite linear',
+                'float': 'float 4s ease-in-out infinite',
             }
         }
     },
